@@ -227,6 +227,8 @@ Evaluate MIL-STD-2525 symbol coverage, provenance and redistribution terms. Rend
 
 Document the selected symbol source, attribution, gaps and fallback behavior. Define the initial offline map acceptance case.
 
+Evidence: [MIL-STD-2525 symbol source](Research-MIL-STD-2525-Symbols).
+
 [Spec Architecture](https://github.com/OpenHATOS/otakrs/wiki/Spec-Architecture) · [Packaging Guide](https://github.com/OpenHATOS/otakrs/wiki/Packaging-Guide) · [Roadmap](https://github.com/OpenHATOS/otakrs/wiki/Roadmap)
 
 [Spike #15](https://github.com/OpenHATOS/otakrs/issues/15)
