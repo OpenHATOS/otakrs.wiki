@@ -1,0 +1,255 @@
+# Plan: M0 Core Protocol
+
+*Status:* Ready · *Date:* 2026-12-11 · Milestone: [Roadmap](Roadmap)
+
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+
+**Goal:** Build the Cargo workspace and the two pure protocol crates: `otak-cot` (CoT model + XML) and `otak-proto` (TAK Protocol v1, framing, negotiation). Both crates must be wasm-compatible and interoperate byte-for-byte with ATAK and TAK Server.
+
+**Architecture:** `otak-cot` holds an `Event` model whose `<detail>` is an ordered list of raw elements (lossless), with typed accessors. `otak-proto` generates prost types from hand-written `.proto` files through `protox`. It converts `Event` ↔ `TakMessage` using the typed-detail rules in protocol.txt. It also provides sans-IO framers (mesh, stream v0, stream v1) and a negotiation state machine.
+
+**Tech Stack:** Rust 2024 (MSRV 1.85), quick-xml, time (rfc3339), thiserror, prost, prost-build, protox, bytes, proptest. tokio-util is optional, behind the `codec` feature.
+
+**Spec:** [Spec-Architecture](Spec-Architecture). Wire rules: [Standards](Standards). Decisions: [ADR-0001](ADR-0001-Lossless-Detail-Model), [ADR-0002](ADR-0002-Own-Proto-Definitions), [ADR-0003](ADR-0003-Sans-IO-Protocol-Core)
+
+## Global Constraints
+- Edition 2024, `rust-version = "1.85"`, license `MIT`, all crates are named `otak-*`.
+- `otak-cot` and `otak-proto` must pass `cargo check --target wasm32-unknown-unknown` with default features. These crates must not use tokio, std::net or std::fs outside tests and the `codec` feature.
+- No system `protoc`. Code generation uses `protox`.
+- Unknown-value sentinel: `9999999.0` for `hae`, `ce` and `le`.
+- Protobuf times are `u64` milliseconds since the Unix epoch. XML times are RFC 3339 UTC, written with exactly 3 fractional digits and `Z`.
+- Default max frame / max XML event size: `8 * 1024 * 1024` bytes (`MAX_FRAME_LEN`). Inputs over this size return an error and never allocate their full length.
+- Workspace lints: `unsafe_code = "forbid"` and clippy `pedantic` at warn. CI runs with `-D warnings`.
+- Use `cargo add` to get the current versions of dependencies. Do not hand-pin versions.
+
+## Review Focus
+1. **Oversized or hostile length prefix** (`BF FF FF FF FF 0F …`). The v1 decoder must return `FrameError::TooLarge` without allocating. Tested in Task 7.
+2. **Frames split across reads**: one byte at a time, or a varint split in the middle. The decoder must buffer and still yield whole messages. Tested in Task 7.
+3. **v0 XML stream quirks**: an XML declaration, a BOM, whitespace or newlines between events, and `</event>` inside a `<remarks>` CDATA. The splitter must yield correct events. Tested in Task 7.
+4. **Sparse ATAK events**: `ce`, `le` or `hae` missing, a timestamp without milliseconds, a `+00:00` offset, an empty `<detail/>`, or no `<detail>`. Parsing must succeed and fill sentinels. Tested in Task 3.
+5. **Detail elements that look typed but are not**: `<contact>` with an extra attribute, `<status battery="abc">`, `<__group>` with children, or two `<contact>` elements. These must go into `xmlDetail` and round-trip exactly. Tested in Task 6.
+
+---
+
+### Task 1: Workspace scaffold and CI
+
+**Files:**
+- Create: `Cargo.toml` (workspace), `rust-toolchain.toml`, `rustfmt.toml`, `deny.toml`, `.github/workflows/ci.yml`
+- Create: `crates/otak-cot/Cargo.toml`, `crates/otak-cot/src/lib.rs`, `crates/otak-proto/Cargo.toml`, `crates/otak-proto/src/lib.rs`
+
+**Interfaces:**
+- Produces: workspace members `crates/*` and `apps/*` (glob). `[workspace.package]` with edition, rust-version, license and repository. `[workspace.lints]` as in Global Constraints. `[workspace.dependencies]` holds every third-party dependency, and member crates use `{ workspace = true }`.
+
+- [ ] **Step 1:** Write the workspace `Cargo.toml` with `resolver = "3"` and the shared package and lint tables. Set `rust-toolchain.toml` to channel `stable` with targets `wasm32-unknown-unknown` and `x86_64-unknown-linux-musl`.
+- [ ] **Step 2:** Create the two library crates with `lints.workspace = true` and an empty `lib.rs` that holds `#![doc = include_str!("../README.md")]` and a one-paragraph README.
+- [ ] **Step 3:** CI jobs: `fmt` (`cargo fmt --check`), `clippy` (`cargo clippy --workspace --all-targets -- -D warnings`), `test` (`cargo test --workspace`), `wasm` (`cargo check -p otak-cot -p otak-proto --target wasm32-unknown-unknown`), and `deny` (`cargo deny check`, with licenses allow-listed to MIT, Apache-2.0, BSD-2/3, ISC, Unicode-3.0 and Zlib).
+- [ ] **Step 4:** Run `cargo build --workspace && cargo check -p otak-cot -p otak-proto --target wasm32-unknown-unknown`. Expected: success.
+- [ ] **Step 5:** Commit `chore: scaffold otakrs workspace and CI`.
+
+---
+
+### Task 2: `otak-cot` model and time handling
+
+**Files:**
+- Create: `crates/otak-cot/src/{event.rs,detail.rs,time.rs,error.rs}`
+- Test: inline `#[cfg(test)]` modules
+
+**Interfaces:**
+- Produces:
+  - `pub struct Event { pub version: String /* "2.0" */, pub uid: String, pub cot_type: String, pub how: String, pub time: CotTime, pub start: CotTime, pub stale: CotTime, pub access: Option<String>, pub qos: Option<String>, pub opex: Option<String>, pub point: Point, pub detail: Detail }`
+  - `pub struct Point { pub lat: f64, pub lon: f64, pub hae: f64, pub ce: f64, pub le: f64 }`, `pub const UNKNOWN: f64 = 9_999_999.0;`, and `impl Default for Point` (0, 0, UNKNOWN×3)
+  - `pub struct CotTime(i64 /* unix ms */)` with `from_unix_ms(i64)`, `unix_ms() -> i64`, `now()` (non-wasm only; wasm takes the time from the caller), `parse(&str) -> Result<CotTime, CotError>`, `impl Display` (RFC 3339, 3 fractional digits, `Z`)
+  - `pub struct Detail { pub elements: Vec<Element> }` and `pub struct Element { pub name: String, pub attrs: Vec<(String, String)>, pub inner_xml: String }`. Attribute values are stored **unescaped**, and `inner_xml` is stored **verbatim**.
+  - `Detail::get(&self, name) -> Option<&Element>`, `Detail::contact() -> Option<Contact>`, `group() -> Option<Group>`, `status() -> Option<Status>`, `takv() -> Option<Takv>`, `track() -> Option<Track>`, `precision_location() -> Option<PrecisionLocation>`, and `Detail::upsert(Element)`. The typed structs mirror [Standard-TAK-Protocol-v1](Standard-TAK-Protocol-v1) with `Option<String>`/`Option<f64>`/`Option<u32>` fields. The group element name is `__group`.
+  - `Event::builder(uid, cot_type) -> EventBuilder`, with `.point(..)`, `.how(..)`, `.stale_after(ms)`, `.time(CotTime)` and `.build()`. Defaults: how `"m-g"`, stale = time + 5 min.
+  - `pub enum CotError { Xml(String), MissingAttr(&'static str), BadNumber{attr:&'static str,value:String}, BadTime(String), TooLarge }`
+
+- [ ] **Step 1: Failing tests**
+```rust
+#[test] fn time_parses_ms_z() { assert_eq!(CotTime::parse("2026-12-11T17:00:00.000Z").unwrap().unix_ms(), 1_797_008_400_000); }
+#[test] fn time_parses_no_fraction() { assert_eq!(CotTime::parse("2026-12-11T17:00:00Z").unwrap().unix_ms(), 1_797_008_400_000); }
+#[test] fn time_parses_offset() { assert_eq!(CotTime::parse("2026-12-11T17:00:00+00:00").unwrap().unix_ms(), 1_797_008_400_000); }
+#[test] fn time_displays_3_digits() { assert_eq!(CotTime::from_unix_ms(1_797_008_400_123).to_string(), "2026-12-11T17:00:00.123Z"); }
+#[test] fn point_default_unknowns() { let p = Point::default(); assert_eq!((p.hae, p.ce, p.le), (UNKNOWN, UNKNOWN, UNKNOWN)); }
+#[test] fn contact_accessor() { /* Detail with Element{name:"contact",attrs:[("callsign","ALPHA-1"),("endpoint","*:-1:stcp")]} → contact().callsign == Some("ALPHA-1") */ }
+```
+  Check the epoch constant with `date -ud 2026-12-11T17:00:00Z +%s` (and append `000`).
+- [ ] **Step 2:** Run `cargo test -p otak-cot`. Expected: FAIL (does not compile).
+- [ ] **Step 3:** Implement. Use `time::OffsetDateTime` with `Rfc3339` for parsing and a manual format for output.
+- [ ] **Step 4:** Run `cargo test -p otak-cot`. Expected: PASS.
+- [ ] **Step 5:** Commit `feat(cot): event model, detail elements, CoT time`.
+
+---
+
+### Task 3: `otak-cot` XML parse
+
+**Files:**
+- Create: `crates/otak-cot/src/xml/{mod.rs,read.rs}`, `testdata/cot/*.xml` (at the workspace root, shared with `otak-proto`)
+- Test: `crates/otak-cot/tests/parse.rs`
+
+**Interfaces:**
+- Consumes: Task 2 types.
+- Produces: `pub fn Event::from_xml(input: &str) -> Result<Event, CotError>` and `impl FromStr for Event`. The parser accepts a leading BOM, an XML declaration and leading or trailing whitespace. `<point>` is required. Missing `ce`, `le` or `hae` default to `UNKNOWN`. A missing or empty `<detail>` gives an empty `Detail`. Inputs longer than `MAX_EVENT_LEN = 8 * 1024 * 1024` give `CotError::TooLarge`.
+
+- [ ] **Step 1: Failing tests**, using fixtures `testdata/cot/atak_sa.xml` (the example on [Standard-CoT-XML](Standard-CoT-XML)), `sparse.xml` (no ce/le/hae, no millis, `<detail/>`), `plugin_detail.xml` (nested unknown elements, an `&amp;` attribute, a CDATA `<remarks>` that contains `</event>`) and `geochat.xml` (`b-t-f` with `__chat`, `link` and `remarks`):
+```rust
+#[test] fn parses_atak_sa() { let e = load("atak_sa.xml"); assert_eq!(e.uid, "ANDROID-35482910482910"); assert_eq!(e.cot_type, "a-f-G-U-C"); assert_eq!(e.point.lat, 32.840695); assert_eq!(e.detail.contact().unwrap().callsign.as_deref(), Some("ALPHA-1")); assert_eq!(e.detail.group().unwrap().name.as_deref(), Some("Cyan")); assert_eq!(e.detail.status().unwrap().battery, Some(88)); }
+#[test] fn parses_sparse() { let e = load("sparse.xml"); assert_eq!(e.point.ce, UNKNOWN); assert!(e.detail.elements.is_empty()); }
+#[test] fn keeps_unknown_detail_verbatim() { let e = load("plugin_detail.xml"); let r = e.detail.get("remarks").unwrap(); assert!(r.inner_xml.contains("<![CDATA[")); assert!(r.inner_xml.contains("</event>")); }
+#[test] fn unescapes_attrs() { /* attr value "A&amp;B" in the file → "A&B" in the model */ }
+#[test] fn rejects_missing_point() { assert!(matches!(Event::from_xml(NO_POINT), Err(CotError::MissingAttr("point")))); }
+#[test] fn rejects_oversize() { assert!(matches!(Event::from_xml(&"x".repeat(MAX_EVENT_LEN + 1)), Err(CotError::TooLarge))); }
+```
+- [ ] **Step 2:** Run `cargo test -p otak-cot --test parse`. Expected: FAIL.
+- [ ] **Step 3:** Implement with `quick_xml::Reader`. For each direct child of `<detail>`, record its attributes and take its inner XML as the exact byte slice between the start and end tags (use `Reader::read_to_end` span positions). Do not rebuild the inner XML from events.
+- [ ] **Step 4:** Run the tests. Expected: PASS.
+- [ ] **Step 5:** Commit `feat(cot): lossless CoT XML parser`.
+
+---
+
+### Task 4: `otak-cot` XML serialize + round-trip property
+
+**Files:**
+- Create: `crates/otak-cot/src/xml/write.rs`
+- Test: `crates/otak-cot/tests/roundtrip.rs`
+
+**Interfaces:**
+- Produces: `Event::to_xml(&self) -> String`. The output has no XML declaration. Attribute order is `version uid type time start stale how [access qos opex]`, then point `lat lon hae ce le`. Floats use Rust's shortest round-trip `Display`, so `9999999.0` prints as `9999999`. An element with an empty `inner_xml` is written self-closing. Attribute values are escaped (`& < > "`).
+- Produces: `pub fn arb_event() -> impl Strategy<Value = Event>` behind feature `proptest` (`otak-cot/proptest`), for reuse by `otak-proto`.
+
+- [ ] **Step 1: Failing tests**
+```rust
+#[test] fn roundtrip_fixtures() { for f in ALL_FIXTURES { let e = load(f); assert_eq!(Event::from_xml(&e.to_xml()).unwrap(), e, "{f}"); } }
+#[test] fn sentinel_format() { assert!(Event::builder("u","a-f-G").build().to_xml().contains(r#"hae="9999999""#)); }
+proptest! { #[test] fn roundtrip_arbitrary(e in arb_event()) { prop_assert_eq!(Event::from_xml(&e.to_xml()).unwrap(), e); } }
+```
+  `arb_event` generates lat in [-90, 90], lon in [-180, 180], unicode callsigns, attribute values with `&<>"'`, and 0–4 unknown elements whose `inner_xml` is either empty or a well-formed `<x a="1"/>` fragment.
+- [ ] **Step 2:** Run `cargo test -p otak-cot --features proptest`. Expected: FAIL.
+- [ ] **Step 3:** Implement with `quick_xml::Writer`. Write `inner_xml` raw.
+- [ ] **Step 4:** Run the tests. Expected: PASS (proptest 256 cases).
+- [ ] **Step 5:** Commit `feat(cot): XML writer with round-trip property tests`.
+
+---
+
+### Task 5: `otak-cot` type taxonomy
+
+**Files:**
+- Create: `crates/otak-cot/src/cot_type.rs`
+- Test: inline
+
+**Interfaces:**
+- Produces: `pub struct CotType<'a>(&'a str)` with `atom() -> bool` (`a-`), `affiliation() -> Option<Affiliation>` (`p f n u a s h j k o x`), `dimension() -> Option<Dimension>` (`P A G S U X F`), `function() -> &str` (the rest after dimension), and `is_ping()` (`t-x-c-t`). `pub enum Affiliation { Pending, Unknown, AssumedFriend, Friend, Neutral, Suspect, Hostile, Joker, Faker, None, Other }` and `pub enum Dimension { Space, Air, Ground, Surface, Subsurface, Other, Sof }`.
+
+- [ ] **Step 1: Failing tests:** `CotType("a-f-G-U-C").affiliation() == Some(Friend)`, `.dimension() == Some(Ground)`, `.function() == "U-C"`; `CotType("a-h-A").affiliation() == Some(Hostile)`; `CotType("b-t-f").atom() == false`; `CotType("t-x-c-t").is_ping()`.
+- [ ] **Step 2:** Run the tests. Expected: FAIL. **Step 3:** Implement. **Step 4:** Run the tests. Expected: PASS.
+- [ ] **Step 5:** Commit `feat(cot): MIL-STD-2525 type taxonomy helpers`.
+
+---
+
+### Task 6: `otak-proto` protobuf types and Event ↔ TakMessage
+
+**Files:**
+- Create: `crates/otak-proto/proto/{takmessage,takcontrol,cotevent,detail,contact,group,precisionlocation,status,takv,track}.proto` (package `atakmap.commoncommo.protobuf.v1`, fields exactly as in [Standard-TAK-Protocol-v1](Standard-TAK-Protocol-v1), written by us, MIT header)
+- Create: `crates/otak-proto/build.rs`, `crates/otak-proto/src/{lib.rs,pb.rs,convert.rs,error.rs}`
+- Test: `crates/otak-proto/tests/convert.rs`, `testdata/proto/*.bin` + `*.xml` pairs
+
+**Interfaces:**
+- Consumes: `otak_cot::{Event, Detail, Element, CotTime}`.
+- Produces: `pub mod pb` (prost types, re-exported). `pub fn to_tak_message(e: &Event) -> pb::TakMessage`, `pub fn from_tak_message(m: &pb::TakMessage) -> Result<Event, ProtoError>` (`ProtoError::NoCotEvent` when `cot_event` is `None`), `pub fn encode_event(e: &Event) -> Vec<u8>` and `pub fn decode_event(bytes: &[u8]) -> Result<Event, ProtoError>`.
+- Rule (from protocol.txt) for typed promotion during `to_tak_message`. The **first** element named `contact`, `__group`, `precisionlocation`, `status`, `takv` or `track` goes to its typed field only if all of these hold:
+  - its `inner_xml` is empty,
+  - every attribute name is in that message's schema,
+  - every numeric attribute parses (`battery` as u32; `speed` and `course` as f64) and re-formats to the identical string.
+  All other elements, including later duplicates, are concatenated in their original order into `xmlDetail`. When converting back, typed fields are emitted first (in the field order of [Standard-TAK-Protocol-v1](Standard-TAK-Protocol-v1)), then the `xmlDetail` elements. An empty string field in a typed message means that the attribute is absent.
+
+- [ ] **Step 1: Failing tests**
+```rust
+#[test] fn sa_promotes_typed() { let m = to_tak_message(&load_xml("atak_sa.xml")); let d = m.cot_event.unwrap().detail.unwrap(); assert_eq!(d.contact.unwrap().callsign, "ALPHA-1"); assert_eq!(d.status.unwrap().battery, 88); assert!(d.xml_detail.is_empty()); }
+#[test] fn extra_attr_stays_xml() { /* <contact callsign="A" phone="555"/> → d.contact.is_none() && d.xml_detail.contains("phone=\"555\"") */ }
+#[test] fn bad_number_stays_xml() { /* <status battery="abc"/> → status None, in xml_detail */ }
+#[test] fn group_with_children_stays_xml() { /* <__group name="Cyan"><x/></__group> */ }
+#[test] fn duplicate_contact_second_in_xml() { /* two <contact> → first typed, second in xml_detail */ }
+#[test] fn times_are_ms() { let ev = to_tak_message(&load_xml("atak_sa.xml")).cot_event.unwrap(); assert_eq!(ev.send_time, 1_797_008_400_000); assert_eq!(ev.stale_time, 1_797_008_700_000); }
+#[test] fn golden_bytes_decode() { for (bin, xml) in GOLDEN { assert_eq!(decode_event(bin).unwrap(), load_xml(xml)); } }
+proptest! { #[test] fn proto_roundtrip(e in arb_event()) { prop_assert_eq!(decode_event(&encode_event(&e)).unwrap().semantic(), e.semantic()); } }
+```
+  `Event::semantic()` (add it to `otak-cot` in this task) returns a copy whose detail elements are sorted with the typed elements first, in the order above. Proto round-trips preserve content, not the interleaving of typed and xml elements. Golden `.bin` files: create them once from a real ATAK-CIV mesh capture (`tcpdump -i any udp port 6969 -w`, strip the 3-byte header). Until a capture exists, use bytes produced by the Python `takproto` package as the reference, and say so in `testdata/proto/README.md`.
+- [ ] **Step 2:** Run `cargo test -p otak-proto`. Expected: FAIL.
+- [ ] **Step 3:** In `build.rs`, call `protox::compile(["proto/takmessage.proto"], ["proto"])`, then pass the result to `prost_build::Config::new().compile_fds(..)`. Implement `convert.rs` following the rule above.
+- [ ] **Step 4:** Run the tests. Expected: PASS. Also run the wasm check from Task 1. Expected: PASS.
+- [ ] **Step 5:** Commit `feat(proto): TAK Protocol v1 messages and lossless CoT conversion`.
+
+---
+
+### Task 7: `otak-proto` framing (mesh, stream v0, stream v1)
+
+**Files:**
+- Create: `crates/otak-proto/src/frame/{mod.rs,mesh.rs,stream_v0.rs,stream_v1.rs}`, `crates/otak-proto/src/codec.rs` (feature `codec`)
+- Test: `crates/otak-proto/tests/frame.rs`
+
+**Interfaces:**
+- Produces:
+  - `pub const MAX_FRAME_LEN: usize = 8 * 1024 * 1024;`
+  - `pub enum Payload { Xml(Event), Proto(Event) }`, with `Payload::event(&self) -> &Event` and `Payload::into_event(self) -> Event`
+  - `pub fn mesh_encode(e: &Event, version: ProtocolVersion) -> Vec<u8>` and `pub fn mesh_decode(datagram: &[u8]) -> Result<Payload, FrameError>`. Accepts `BF 00 BF`, `BF 01 BF`, and bare XML that starts with `<` (after an optional BOM or whitespace).
+  - `pub enum ProtocolVersion { V0, V1 }`
+  - `pub struct StreamDecoder` with `new(version)`, `set_version(&mut self, ProtocolVersion)` (keeps buffered bytes), `push(&mut self, bytes: &[u8])` and `next(&mut self) -> Option<Result<Payload, FrameError>>`. Also `pub fn stream_encode(e: &Event, v: ProtocolVersion) -> Vec<u8>` (v0 is `to_xml()` + `\n`, v1 is `BF varint(len) TakMessage`).
+  - `pub enum FrameError { TooLarge(usize), BadMagic(u8), BadVarint, Cot(CotError), Proto(ProtoError) }`
+  - Feature `codec`: `pub struct TakCodec(StreamDecoder)` implementing `tokio_util::codec::{Decoder<Item=Payload>, Encoder<&Event>}`, plus `TakCodec::set_version`.
+- v0 splitter algorithm: scan for `</event>` while tracking whether the scan is inside `<![CDATA[ … ]]>` or `<!-- … -->`. Skip any BOM, whitespace or `<?xml …?>` before `<event`. If the buffer reaches `MAX_FRAME_LEN` without a close tag, return `TooLarge` and clear the buffer.
+
+- [ ] **Step 1: Failing tests**
+```rust
+#[test] fn mesh_v1_roundtrip() { let b = mesh_encode(&sa(), V1); assert_eq!(&b[..3], &[0xBF,0x01,0xBF]); assert_eq!(mesh_decode(&b).unwrap().into_event(), sa().semantic()); }
+#[test] fn mesh_bare_xml() { assert!(matches!(mesh_decode(SA_XML.as_bytes()).unwrap(), Payload::Xml(_))); }
+#[test] fn v1_split_bytewise() { let mut d = StreamDecoder::new(V1); let mut out = vec![]; for b in [stream_encode(&sa(),V1), stream_encode(&chat(),V1)].concat() { d.push(&[b]); while let Some(p) = d.next() { out.push(p.unwrap()); } } assert_eq!(out.len(), 2); }
+#[test] fn v1_rejects_huge_prefix() { let mut d = StreamDecoder::new(V1); d.push(&[0xBF,0xFF,0xFF,0xFF,0xFF,0x0F]); assert!(matches!(d.next(), Some(Err(FrameError::TooLarge(_))))); }
+#[test] fn v1_bad_magic() { let mut d = StreamDecoder::new(V1); d.push(&[0x00,0x01]); assert!(matches!(d.next(), Some(Err(FrameError::BadMagic(0x00))))); }
+#[test] fn v0_multiple_with_decl_and_ws() { /* "<?xml …?>\n<event…/event>\n\n<event…/event>" → 2 events */ }
+#[test] fn v0_cdata_close_tag_not_split() { /* plugin_detail.xml (remarks CDATA contains </event>) → exactly 1 event equal to fixture */ }
+#[test] fn v0_unterminated_too_large() { /* push "<event " + MAX_FRAME_LEN bytes → Err(TooLarge) */ }
+#[test] fn switch_version_mid_buffer() { /* v0 takp-r event followed immediately by a v1 frame in ONE push; next() → Xml, set_version(V1), next() → Proto */ }
+```
+- [ ] **Step 2:** Run `cargo test -p otak-proto --test frame`. Expected: FAIL.
+- [ ] **Step 3:** Implement. Use `prost::encoding::decode_varint` on a `&[u8]` peek. Treat an incomplete varint as "need more bytes", but a varint longer than 10 bytes as `BadVarint`.
+- [ ] **Step 4:** Run `cargo test -p otak-proto --all-features`. Expected: PASS.
+- [ ] **Step 5:** Commit `feat(proto): mesh and stream framing with bounded buffering`.
+
+---
+
+### Task 8: `otak-proto` sans-IO negotiation and control messages
+
+**Files:**
+- Create: `crates/otak-proto/src/control.rs`, `crates/otak-proto/src/negotiate.rs`
+- Test: `crates/otak-proto/tests/negotiate.rs`
+
+**Interfaces:**
+- Consumes: `Event`, `ProtocolVersion`, `stream_encode`.
+- Produces (`control.rs`, builders take `now: CotTime` so that they work on wasm):
+  - `takp_v(server_uid, supported: &[u32], now) -> Event`, `takp_q(version: u32, now) -> Event`, `takp_r(ok: bool, now) -> Event`, `ping(client_uid, now) -> Event` (uid `"{client_uid}-ping"`, type `t-x-c-t`, how `h-g-i-g-o`), `pong(now) -> Event` (`t-x-c-t-r`)
+  - `pub enum Control { VersionOffer(Vec<u32>), Request(u32), Response(bool), Ping, Pong }` and `pub fn classify(e: &Event) -> Option<Control>`. Detail parsing follows [Standard-Stream-Negotiation](Standard-Stream-Negotiation).
+- Produces (`negotiate.rs`):
+  - `pub struct ClientNegotiator`: `new(preferred: ProtocolVersion)`, `on_event(&mut self, e: &Event, now) -> NegotiationStep`, `version() -> ProtocolVersion`
+  - `pub struct ServerNegotiator`: `new(supported: &[u32], server_uid)`, `greeting(now) -> Event` (the takp-v sent on connect), `on_event(&mut self, e: &Event, now) -> NegotiationStep`, `version()`
+  - `pub enum NegotiationStep { Pass /* not a control msg; deliver to app */, Send(Event), SendThenSwitch(Event, ProtocolVersion), Switch(ProtocolVersion), Consumed }`
+- Behaviour:
+  - Client: a takp-v that offers 1, when the client prefers V1, gives `Send(takp_q(1))`. A takp-r with `true` gives `Switch(V1)`. A takp-r with `false` gives `Consumed` and the client stays on V0. A second takp-v gives `Consumed`.
+  - Server: a takp-q for a supported version gives `SendThenSwitch(takp_r(true), V1)`. A takp-q for an unsupported version gives `Send(takp_r(false))`. A ping gives `Send(pong)`.
+  - Neither side switches before the takp-r bytes have been written. The caller writes the response in v0 and then calls `set_version`.
+
+- [ ] **Step 1: Failing tests:** client and server negotiators connected in memory through `StreamDecoder` and `stream_encode` must end on V1 within one handshake. Also test a server that supports only `[0]`: the client stays on V0. Also test that a non-control SA event gives `Pass` on both sides. Also test that `classify(&takp_q(1, t))` gives `Some(Request(1))`. Also a fixture `testdata/cot/takp_v_takserver.xml` (exact XML from TAK Server 5.x; take it from a capture or from protocol.txt) must classify as `VersionOffer(vec![1])`.
+- [ ] **Step 2:** Run the tests. Expected: FAIL. **Step 3:** Implement. **Step 4:** Run `cargo test --workspace --all-features` and the wasm check. Expected: PASS.
+- [ ] **Step 5:** Commit `feat(proto): sans-IO TAK protocol negotiation and ping`.
+
+---
+
+### Task 9: Fuzz targets and M0 sign-off
+
+**Files:**
+- Create: `fuzz/Cargo.toml`, `fuzz/fuzz_targets/{cot_xml.rs,mesh.rs,stream_v1.rs,stream_v0.rs}`, `testdata/README.md`
+
+- [ ] **Step 1:** Write four cargo-fuzz targets. Each feeds arbitrary bytes to `Event::from_xml`, `mesh_decode` or `StreamDecoder::push`+`next` (both versions). The only invariant is no panic.
+- [ ] **Step 2:** Run each target with `cargo +nightly fuzz run <target> -- -max_total_time=60`. Expected: no crashes. Convert every crash into a regression test in the owning crate, then fix it.
+- [ ] **Step 3:** In `testdata/README.md`, write down where each fixture came from, and link to the capture steps on the wiki page [Interop-Testing](Interop-Testing).
+- [ ] **Step 4:** Run the full gate: `cargo fmt --check && cargo clippy --workspace --all-targets --all-features -- -D warnings && cargo test --workspace --all-features && cargo check -p otak-cot -p otak-proto --target wasm32-unknown-unknown`. Expected: all pass.
+- [ ] **Step 5:** Commit `test: fuzz targets for CoT and framing`.
