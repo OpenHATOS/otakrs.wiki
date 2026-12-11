@@ -29,6 +29,8 @@ Boot the pinned local TAK Server 5.9 Release 24 and ATAK-CIV 5.9.0.4 on an isola
 
 Record exact builds, configuration, capture procedure, producing peer, and fixture redistribution status. Produce a reproducible position report or record the access blocker and an independent generator.
 
+Evidence: [TAK capture lab](Research-TAK-Capture-Lab).
+
 [Interop Testing](https://github.com/OpenHATOS/otakrs/wiki/Interop-Testing) · [Characterization Testing](https://github.com/OpenHATOS/otakrs/wiki/Characterization-Testing) · [Research TAK gov Artifacts](https://github.com/OpenHATOS/otakrs/wiki/Research-TAK-gov-Artifacts)
 
 [Spike #3](https://github.com/OpenHATOS/otakrs/issues/3)
