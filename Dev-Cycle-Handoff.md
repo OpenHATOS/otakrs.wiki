@@ -112,16 +112,15 @@ The [Roadmap](https://github.com/OpenHATOS/otakrs/wiki/Roadmap) is the source of
 
 ## 5. Current state and the M0 critical path
 
-M0 is in progress. Only the scaffold exists. The first work is research: the spikes create the evidence that the M0 tasks depend on.
+M0 is in progress. Only the scaffold exists. Completed research: [#3](https://github.com/OpenHATOS/otakrs/issues/3) capture lab, [#11](https://github.com/OpenHATOS/otakrs/issues/11) certificate enrollment, and the [#15](https://github.com/OpenHATOS/otakrs/issues/15) symbol evidence pass. The remaining spikes create the evidence that the M0 tasks depend on.
 
 **Agent-actionable now**
 
 | Issue | Description |
 |---|---|
-| [#3](https://github.com/OpenHATOS/otakrs/issues/3) | Capture lab. Gates most of M0 and, through #11/#12, the Marti and server-API research. |
-| [#7](https://github.com/OpenHATOS/otakrs/issues/7) | Protocol dependency and fuzz toolchain. Can run in parallel with #3 and unblocks #39/#44. |
+| [#7](https://github.com/OpenHATOS/otakrs/issues/7) | Protocol dependency and fuzz toolchain. Unblocks #39/#44. |
 | [#8](https://github.com/OpenHATOS/otakrs/issues/8), [#9](https://github.com/OpenHATOS/otakrs/issues/9) | M1 spikes. Start early because [#22](https://github.com/OpenHATOS/otakrs/issues/22) blocks Plan-M1 [#61](https://github.com/OpenHATOS/otakrs/issues/61). |
-| [#15](https://github.com/OpenHATOS/otakrs/issues/15) | M5 GUI spike. Unblocked; feeds the symbol decision and epic [#106](https://github.com/OpenHATOS/otakrs/issues/106). |
+| [#15](https://github.com/OpenHATOS/otakrs/issues/15) | M5 GUI spike. Evidence collected; the symbol-source decision is pending. Feeds epic [#106](https://github.com/OpenHATOS/otakrs/issues/106). |
 | [#32](https://github.com/OpenHATOS/otakrs/issues/32), [#33](https://github.com/OpenHATOS/otakrs/issues/33) | Project workflow. #32's blocker #31 is closed. |
 | [#36](https://github.com/OpenHATOS/otakrs/issues/36) | CODEOWNERS only. Branch protection needs the maintainer. |
 
@@ -136,8 +135,8 @@ M0 is in progress. Only the scaffold exists. The first work is research: the spi
 
 **Blocked research paths**
 
-- Server API: [#16](https://github.com/OpenHATOS/otakrs/issues/16) ← [#12](https://github.com/OpenHATOS/otakrs/issues/12) ← [#11](https://github.com/OpenHATOS/otakrs/issues/11) ← [#3](https://github.com/OpenHATOS/otakrs/issues/3).
-- GUI: [#106](https://github.com/OpenHATOS/otakrs/issues/106) ← [#104](https://github.com/OpenHATOS/otakrs/issues/104) (M4 exit) and [#15](https://github.com/OpenHATOS/otakrs/issues/15).
+- Server API: [#16](https://github.com/OpenHATOS/otakrs/issues/16) ← [#12](https://github.com/OpenHATOS/otakrs/issues/12). #3 and #11 are closed; #12 is blocked on Android runtime access (`needs:capture`).
+- GUI: [#106](https://github.com/OpenHATOS/otakrs/issues/106) ← [#104](https://github.com/OpenHATOS/otakrs/issues/104) (M4 exit) and [#15](https://github.com/OpenHATOS/otakrs/issues/15) (evidence ready, decision pending).
 
 **Critical path**
 
