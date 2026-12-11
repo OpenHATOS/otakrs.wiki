@@ -12,6 +12,6 @@ These pages are **normative**. They describe what otakrs must emit and accept to
 | [Certificate Enrollment](Standard-Certificate-Enrollment) | `tls/config`, `signClient/v2` | `otak-pki`, `otak-server` | not yet |
 | [Data Packages](Standard-Data-Packages) | Zip layout, manifest, `.pref`, QR URI | `otak-datapkg` | not yet |
 
-External references: MITRE CoT (2005), MIL-STD-2525, ATAK-CIV `protocol.txt`, RFC 3339, RFC 2986 (PKCS#10), RFC 7292 (PKCS#12).
+External references: [TAK Product Center](https://github.com/TAK-Product-Center) (official ATAK-CIV and TAK Server source), MITRE CoT (2005), MIL-STD-2525, ATAK-CIV `protocol.txt`, RFC 3339, RFC 2986 (PKCS#10), RFC 7292 (PKCS#12).
 
 **Verification status.** These pages draw on `protocol.txt`, community implementations (takproto, node-tak, PyTAK, OpenTAKServer) and secondary documentation. Some details have not yet been checked against a capture from a real product: the `.pref` keys, the JSON shape of the Marti responses, the `signClient/v2` response format and the `fileshare` detail. Mark a page *verified* only when a golden vector in `testdata/` confirms it.

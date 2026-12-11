@@ -3,7 +3,7 @@
 *Date: 2026-12-11. Status: living document.*
 
 ## 1. Origin
-TAK began in 2010 at AFRL Rome (NY) as the *Tactical Assault Kit*. It was built on the NASA WorldWind Android engine to give SOF Blue Force Tracking on COTS phones. The TAK Product Center (TPC) now maintains the suite. The civilian baselines are open source: ATAK-CIV, TAK Server, TAKX and TAK VR. ATAK-MIL (Type-1 crypto, military waveforms) stays restricted and is out of scope.
+TAK began in 2010 at AFRL Rome (NY) as the *Tactical Assault Kit*. It was built on the NASA WorldWind Android engine to give SOF Blue Force Tracking on COTS phones. The [TAK Product Center (TPC)](https://github.com/TAK-Product-Center) now maintains the suite. The civilian baselines are open source: ATAK-CIV, TAK Server, TAKX and TAK VR. ATAK-MIL (Type-1 crypto, military waveforms) stays restricted and is out of scope.
 
 ## 2. Topology
 - **EUDs (end-user devices):** ATAK (Android), iTAK (iOS), WinTAK/TAKX (Windows), and web clients (WebTAK, CloudTAK). They render maps, elevation and MIL-STD-2525 symbols.
@@ -50,6 +50,7 @@ The normative details are on the [Standards](Standards) pages.
 Conclusion: otakrs owns its wire crates. See [ADR-0001](ADR-0001-Lossless-Detail-Model) and [ADR-0002](ADR-0002-Own-Proto-Definitions).
 
 ## Sources
+- TAK Product Center GitHub organization (official ATAK-CIV, TAK Server, TAKX, VR): https://github.com/TAK-Product-Center
 - TAK Protocol description: https://takproto.readthedocs.io/en/latest/tak_protocols/
 - protocol.txt: https://github.com/deptofdefense/AndroidTacticalAssaultKit-CIV/blob/master/commoncommo/core/impl/protobuf/protocol.txt
 - cottak protocol.txt copy: https://docs.rs/crate/cottak/0.1.1/source/src/proto/protocol.txt
