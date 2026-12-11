@@ -4,6 +4,7 @@
 - [Research backlog and spike plan](Research-Backlog-and-Spike-Plan)
 - [TAK capture lab](Research-TAK-Capture-Lab)
 - [Certificate enrollment](Research-Certificate-Enrollment)
+- [Protocol toolchain](Research-Protocol-Toolchain)
 - [TAK Ecosystem](Research-TAK-Ecosystem)
 - [tak.gov Artifacts](Research-TAK-gov-Artifacts)
 - [TAK Server 5.9 Endpoints](Reference-TAK-Server-5.9-Endpoints)

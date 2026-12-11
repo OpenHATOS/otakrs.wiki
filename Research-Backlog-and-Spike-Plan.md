@@ -87,6 +87,8 @@ Prototype quick-xml/time and prost/protox with the optional codec. Verify locked
 
 Record compatible versions and features or identify the specific constraint that needs a decision.
 
+Evidence: [Protocol dependency and fuzz toolchain](Research-Protocol-Toolchain).
+
 [Plan M0 Core Protocol](https://github.com/OpenHATOS/otakrs/wiki/Plan-M0-Core-Protocol) · [ADR 0002 Own Proto Definitions](https://github.com/OpenHATOS/otakrs/wiki/ADR-0002-Own-Proto-Definitions) · [Development Guide](https://github.com/OpenHATOS/otakrs/wiki/Development-Guide)
 
 [Spike #7](https://github.com/OpenHATOS/otakrs/issues/7)
