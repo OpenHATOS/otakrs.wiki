@@ -16,4 +16,4 @@ Specs: [`otak-api.yaml`](https://github.com/OpenHATOS/otakrs/blob/main/api/opena
 + One web client works with both servers. The official WebTAK may also work against otak-server, and that will be tested in M6.
 + No custom stream protocol to maintain.
 - We must match the token endpoint's error and cookie behaviour exactly. Contract tests are needed.
-- The password grant is deprecated in OAuth 2.1. OIDC (M8) is the recommended path for production web logins. The password grant stays for compatibility.
+- The password grant is a legacy TAK interoperability exception to current OAuth guidance. Define enablement and compatibility testing in the M6 plan. Track OIDC Authorization Code with PKCE for production browser login in M8. [RFC 9700 §2.4](https://www.rfc-editor.org/rfc/rfc9700.html#section-2.4)

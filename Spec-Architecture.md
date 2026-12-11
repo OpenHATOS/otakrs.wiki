@@ -13,7 +13,9 @@
 
 **Non-goals for v1:** ATAK-MIL features, Type-1 crypto, video (MediaMTX comes later), iOS and Windows packaging.
 
-## 2. Workspace layout
+## 2. Planned workspace layout
+
+The M0 members are `crates/otak-cot` and `crates/otak-proto`. Register additional members explicitly as their milestones land.
 ```
 otakrs/
 ├─ crates/
@@ -24,7 +26,7 @@ otakrs/
 │  ├─ otak-marti/     # Marti REST types + reqwest client                   (wasm ✓)
 │  ├─ otak-net/       # tokio TCP/TLS/multicast transports, reconnect, ping
 │  ├─ otak-client/    # session + SA state store; transport is a trait      (wasm ✓ without `tokio`)
-│  └─ otak-server/    # router, groups, auth, CA, Marti (axum), web API, sqlx
+│  └─ otak-server-core/ # router, groups, auth, CA, Marti (axum), web API, sqlx
 ├─ apps/
 │  ├─ otak/           # CLI (clap)
 │  ├─ otak-tui/       # ratatui
@@ -49,13 +51,13 @@ otakrs/
 | WASM | otak-server, and the official TAK Server for core features | Login (`/oauth/token`), live CoT over `/takproto/1`, and on otak-server also enrollment tokens, QR codes and connection packages. Optional map element. ([ADR-0012](ADR-0012-TAK-Compatible-Web-Auth-and-Stream), [Web-Services](Web-Services)) |
 
 ## 4. Decisions
-See [Architecture Decision Records](Architecture-Decision-Records): ADR-0001 to ADR-0011.
+See [Architecture Decision Records](Architecture-Decision-Records): ADR-0001 through ADR-0012.
 
 ## 5. Interop strategy
 See [Interop-Testing](Interop-Testing). In short:
 - golden vectors from real ATAK and TAK Server captures,
 - GoATAK in CI,
-- the official TAK Server in a weekly job,
+- official TAK Server tests run locally until an approved CI source is available,
 - a manual ATAK checklist for each server milestone.
 
 ## 6. Roadmap

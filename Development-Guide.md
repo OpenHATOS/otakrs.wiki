@@ -1,32 +1,37 @@
 # Development Guide
 
-## Toolchain
-- Rust stable (MSRV 1.85), with targets `wasm32-unknown-unknown` and `x86_64-unknown-linux-musl`. `rust-toolchain.toml` pins them.
-- Optional tools: `cargo-deny`, `cargo-fuzz` (nightly), `wasm-pack`, `cargo-dist`, `cargo-deb`, `cargo-generate-rpm`, `flatpak-builder`, `docker buildx`, `helm`.
-- `protoc` is **not** needed ([ADR-0002](ADR-0002-Own-Proto-Definitions)).
+## Toolchains and setup
+
+Use the exact development toolchain in the repository’s `rust-toolchain.toml`. It includes rustfmt, Clippy and the core Wasm target. The separate MSRV is Rust 1.85.0. Install `just`, nextest, cargo-deny and Node using the [repository setup instructions](https://github.com/OpenHATOS/otakrs/blob/main/CONTRIBUTING.md). M0 code generation uses protox ([ADR-0002](ADR-0002-Own-Proto-Definitions)).
 
 ## Everyday commands
-```sh
-cargo fmt --check
-cargo clippy --workspace --all-targets --all-features -- -D warnings
-cargo test --workspace --all-features
-cargo check -p otak-cot -p otak-proto --target wasm32-unknown-unknown
-cargo +nightly fuzz run stream_v1 -- -max_total_time=60
-npx @redocly/cli lint api/openapi/*.yaml          # OpenAPI specs
-npx @asyncapi/cli validate api/asyncapi/tak-streams.yaml
-```
+
+| Command | Purpose |
+|---|---|
+| `just ci` | Run the Rust, MSRV, Wasm, contract and dependency checks used by CI |
+| `just rust` | Check format, Clippy, nextest, doctests, rustdoc and default-feature Wasm |
+| `just msrv` | Test the locked workspace with Rust 1.85.0 |
+| `just api` | Install locked validators and check the OpenAPI and AsyncAPI contracts |
+| `just deny` | Check advisories, licenses, bans and sources |
+| `just maturity` | Run Bessemer for the current Level 1 target |
+
+The scaffold permits an empty nextest suite with a warning. Remove that allowance when the first protocol tests land. Make Bessemer Level 1 blocking at M0 sign-off once the applicable rules pass. Follow with Level 2 as the supply-chain controls and CI evidence mature.
+
+The M0 plan defines the nightly fuzz targets. Packaging toolchains and install checks arrive with the channels in the [Packaging Guide](Packaging-Guide).
 
 ## Working method
-- Test first. Each plan task lists its failing tests before the code.
-- Branch from `main`. Use one PR per plan task, or per tightly coupled pair of tasks. Commit messages follow Conventional Commits (`feat(proto): …`).
-- A protocol change starts with a captured golden vector in `testdata/`, and then gets a test.
-- Changes to the wire format update the matching [Standards](Standards) page in the same PR.
-- **tak.gov material** stays in the git-ignored `tak-gov/` folder. Record facts on the wiki (field numbers, paths, behaviours) and never copy files or large excerpts. TAK Server is GPLv3; see [Research-TAK-gov-Artifacts](Research-TAK-gov-Artifacts).
+
+- Use focused PRs and Conventional Commits, for example `feat(proto): support stream framing`.
+- Pair protocol fixes with a regression test. Keep unit tests beside the implementation and public API integration tests in the owning crate’s `tests/`.
+- Put shared fixtures in `testdata/` and label their provenance. Follow the [RFC process](RFC-Process) for changes to normative wire behavior.
+- Update the contract in `api/` when changing its HTTP or WebSocket implementation. Link wiki revisions and repository PRs when both describe the same change.
+- Keep restricted tak.gov downloads in the ignored `tak-gov/` directory. Use redistributable fixtures and record sources on the wiki. [TAK artifact research](Research-TAK-gov-Artifacts)
 
 ## Where things are documented
+
 | Kind | Location |
 |---|---|
-| Research, standards, specs, ADRs, RFCs, plans, guides | This wiki |
-| Web service contracts (OpenAPI, AsyncAPI) | Repo `api/`. Explained on [Web-Services](Web-Services). Update them in the same PR as the handler. |
-| API docs | rustdoc (`cargo doc --open`), published from CI to GitHub Pages |
-| User-facing README and install steps | The repo `README.md` |
+| Research, standards, architecture, ADRs, RFCs and plans | This wiki |
+| Web service contracts | Repository `api/`. See [Web Services](Web-Services). |
+| Rust API documentation | Run `just docs`. Publishing to GitHub Pages is planned. |
+| Setup and contribution workflow | Repository `README.md`, `CONTRIBUTING.md` and `AGENTS.md` |

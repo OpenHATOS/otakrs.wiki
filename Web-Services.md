@@ -1,6 +1,6 @@
 # Web Services
 
-otak-server exposes three kinds of interface. Each one has a machine-readable spec in the repo under [`api/`](https://github.com/OpenHATOS/otakrs/tree/main/api). Those spec files are the source of truth. This page explains them.
+The otak-server design specifies three kinds of interface. Each one has a machine-readable spec in the repo under [`api/`](https://github.com/OpenHATOS/otakrs/tree/main/api). Those spec files are the source of truth. This page explains them.
 
 | Spec | Format | Covers | Compatible with |
 |---|---|---|---|
@@ -13,8 +13,9 @@ otak-server exposes three kinds of interface. Each one has a machine-readable sp
 - **Sources.** The specs come from the TAK Server 5.9 classes: request mappings, `@RequestParam` names and defaults, and DTO fields. See [Research-TAK-gov-Artifacts](Research-TAK-gov-Artifacts). The full list of 443 upstream endpoints is on [Reference-TAK-Server-5.9-Endpoints](Reference-TAK-Server-5.9-Endpoints).
 - **Rules.**
   - A PR that changes a handler in `otak-server` must update the matching spec.
-  - CI lints the specs (`redocly lint` and `asyncapi validate`; both pass as of 2026-12-11) and runs contract tests that send the spec examples to a test server.
-  - `otak-marti` client types are checked against the same schemas.
+  - The three specs passed standalone validation on 2026-12-11 with Redocly 2.91.0 and AsyncAPI CLI 6.3.1. The M0 workflow runs the locked validators via `just api`.
+  - Starting with M2 client work and M3 server work, add contract tests against the applicable examples and sanitized upstream captures. M6 adds browser authentication and WebSocket contract tests.
+  - Check `otak-marti` client types against the same schemas as those types are implemented.
 - **Rendering.** Open the files in any OpenAPI viewer. CI will publish rendered docs to GitHub Pages (M7).
 
 ## Authentication summary

@@ -40,6 +40,6 @@ message Track             { double speed = 1; double course = 2; }
   3. every numeric attribute (`battery` as u32; `speed` and `course` as f64) parses and formats back to the identical string.
 - Everything else, including later duplicates of a typed element, goes into `xmlDetail` in its original order. `xmlDetail` holds the children of `<detail>` without the wrapper.
 - An empty string in a typed message means that the attribute is absent.
-- **Receivers:** if a sender breaks the rules and the same element appears both typed and in `xmlDetail`, keep the `xmlDetail` copy and ignore the typed one. Upstream `detail.proto` requires this.
+- **Receivers:** if a sender breaks the rules and the same element appears both typed and in `xmlDetail`, keep the `xmlDetail` copy and ignore the typed one. Upstream `detail.proto` requires this. The interaction between duplicate names and sender promotion still needs product evidence before M0 freezes its conversion API. See [Plan-M0-Core-Protocol](Plan-M0-Core-Protocol).
 - `xmlDetail` must not carry an XML declaration or the `<detail>` wrapper. Receivers wrap it and parse it as UTF-8.
 - **Proto → XML:** typed elements are written first (in field order), then the `xmlDetail` content. Round-trips preserve content but not the interleaving of typed and xml elements.

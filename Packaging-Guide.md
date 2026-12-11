@@ -1,18 +1,20 @@
 # Packaging Guide
 
-Every format is built by `cargo xtask dist <format>` and published by the release workflow when a `v*` tag is pushed. See [ADR-0009](ADR-0009-Release-Tooling) and [ADR-0011](ADR-0011-Identifiers-and-Registry).
+The format table describes the target state. As each channel lands, add a repeatable build recipe, an install or deployment smoke test, and a release job with scoped publishing permissions. Start with M1 CLI archives and binstall. Use the planned `cargo xtask dist <format>` entry point as packaging commands are implemented. See [ADR-0009](ADR-0009-Release-Tooling) and [ADR-0011](ADR-0011-Identifiers-and-Registry).
 
-| Format | Tool | Applies to | Output / destination |
-|---|---|---|---|
-| tarball + `cargo binstall` | cargo-dist | otak, otak-tui, otak-gui | GitHub Releases. `[package.metadata.binstall]` in each app's `Cargo.toml` |
-| deb / apt | cargo-deb | all apps + server | Releases + an apt repo on GitHub Pages (signed) |
-| rpm / dnf | cargo-generate-rpm | all apps + server | Releases + a dnf repo on GitHub Pages (signed) |
-| Flatpak | flatpak-builder + flatpak-cargo-generator | GUI (+ CLI/TUI as extra commands) | `io.github.openhatos.Otak`. Flathub submission after M5. |
-| AppImage | linuxdeploy | otak, otak-tui, otak-gui | Releases |
-| OCI image | docker buildx, static musl on distroless, amd64 + arm64 | `ghcr.io/openhatos/otak`, `ghcr.io/openhatos/otak-server` | GHCR |
-| Helm chart | helm package / push | otak-server | `oci://ghcr.io/openhatos/charts/otak-server` |
-| Compose | — | otak-server | `packaging/compose/compose.yaml` (server + optional Postgres) |
-| npm | wasm-pack | otak-wasm | `@openhatos/otak-wasm` |
+| Format | Tool | Applies to | Output / destination | First milestone |
+|---|---|---|---|---|
+| tarball + `cargo binstall` | dist | otak, otak-tui, otak-gui | GitHub Releases. `[package.metadata.binstall]` in each app's `Cargo.toml` | M1 |
+| deb / apt | cargo-deb | all apps + server | Releases + an apt repo on GitHub Pages (signed) | M1 packages, M7 repositories |
+| rpm / dnf | cargo-generate-rpm | all apps + server | Releases + a dnf repo on GitHub Pages (signed) | M1 packages, M7 repositories |
+| Flatpak | flatpak-builder + flatpak-cargo-generator | GUI (+ CLI/TUI as extra commands) | `io.github.openhatos.Otak`. Flathub submission after M5. | M5 |
+| AppImage | linuxdeploy | otak, otak-tui, otak-gui | Releases | M1 |
+| OCI image | docker buildx, static musl on distroless, amd64 + arm64 | `ghcr.io/openhatos/otak`, `ghcr.io/openhatos/otak-server` | GHCR | M1 CLI, M3 server, M7 multi-arch |
+| Helm chart | helm package / push | otak-server | `oci://ghcr.io/openhatos/charts/otak-server` | M7 |
+| Compose | — | otak-server | `packaging/compose/compose.yaml` (server + optional Postgres) | M3 |
+| npm | wasm-pack | otak-wasm | `@openhatos/otak-wasm` | M6 |
+
+For the first release of each format, record the supported targets, checksums, SBOM, provenance and verification instructions. Enable registry publishing for a crate or app only after its release plan is approved. Run semver checks once a public library has a baseline.
 
 ## Server package layout (deb and rpm)
 - `/usr/bin/otak-server`

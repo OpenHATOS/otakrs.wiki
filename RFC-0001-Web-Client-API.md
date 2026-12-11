@@ -19,7 +19,7 @@ Browsers cannot use the TAK TLS stream on 8089 or present a client certificate m
 | `POST /oauth/token` | Form body `grant_type=password&username=&password=` (or `grant_type=refresh_token`). Returns `{access_token, token_type, expires_in, refresh_token}` and sets `access_token=<jwt>; HttpOnly; Secure; SameSite=Strict`. |
 | Any request | Token accepted as `Authorization: Bearer <jwt>` or as the `access_token` cookie. The token lifetime equals the session timeout (default 12 h). |
 
-SameSite=Strict cookies and Bearer tokens remove the need for a separate CSRF header.
+Use the strict cookie policy and verify WebSocket origins for cookie-authenticated upgrades. The M6 threat model must cover cross-site requests to state-changing routes and specify their CSRF controls.
 
 ### Live stream (TAK-compatible)
 - `wss://host:8443/takproto/1`, authenticated by the cookie or a Bearer token.
@@ -54,7 +54,7 @@ if (c.capabilities.includes("connection-package")) {
 - **Server-sent events plus POST.** Two channels, and binary support is weak.
 
 ## Security considerations
-- The password grant is deprecated in OAuth 2.1. It is kept for TAK compatibility. OIDC login (M8) is the recommended path for production.
+- RFC 9700 §2.4 prohibits the resource owner password credentials grant under current OAuth security guidance. The TAK-compatible password grant is a legacy interoperability exception. The M6 implementation plan must define how deployments opt in and how the mode is tested. Track OIDC Authorization Code with PKCE for production browser login in M8. [RFC 9700 §2.4](https://www.rfc-editor.org/rfc/rfc9700.html#section-2.4)
 - Enrollment tokens are single use, expire after 15 min by default, and are stored as hashes.
 - The stream applies the same group ACL as port 8089.
 
