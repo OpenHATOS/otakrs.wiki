@@ -42,7 +42,7 @@
 
 - [ ] **Step 1:** Write the workspace `Cargo.toml` with `resolver = "3"` and the shared package and lint tables. Set `rust-toolchain.toml` to channel `stable` with targets `wasm32-unknown-unknown` and `x86_64-unknown-linux-musl`.
 - [ ] **Step 2:** Create the two library crates with `lints.workspace = true` and an empty `lib.rs` that holds `#![doc = include_str!("../README.md")]` and a one-paragraph README.
-- [ ] **Step 3:** CI jobs: `fmt` (`cargo fmt --check`), `clippy` (`cargo clippy --workspace --all-targets -- -D warnings`), `test` (`cargo test --workspace`), `wasm` (`cargo check -p otak-cot -p otak-proto --target wasm32-unknown-unknown`), and `deny` (`cargo deny check`, with licenses allow-listed to MIT, Apache-2.0, BSD-2/3, ISC, Unicode-3.0 and Zlib).
+- [ ] **Step 3:** CI jobs: `fmt` (`cargo fmt --check`), `clippy` (`cargo clippy --workspace --all-targets -- -D warnings`), `test` (`cargo test --workspace`), `wasm` (`cargo check -p otak-cot -p otak-proto --target wasm32-unknown-unknown`), and `api` (`npx @redocly/cli lint api/openapi/*.yaml && npx @asyncapi/cli validate api/asyncapi/tak-streams.yaml`), `deny` (`cargo deny check`, with licenses allow-listed to MIT, Apache-2.0, BSD-2/3, ISC, Unicode-3.0 and Zlib).
 - [ ] **Step 4:** Run `cargo build --workspace && cargo check -p otak-cot -p otak-proto --target wasm32-unknown-unknown`. Expected: success.
 - [ ] **Step 5:** Commit `chore: scaffold otakrs workspace and CI`.
 

@@ -31,7 +31,9 @@ otakrs/
 │  ├─ otak-gui/       # eframe/egui + walkers
 │  ├─ otak-server/    # server binary
 │  └─ otak-wasm/      # wasm-bindgen JS API + optional <otak-map>
+├─ api/               # OpenAPI 3.1 + AsyncAPI 3.1 specs (see Web-Services)
 ├─ packaging/         # flatpak/ appimage/ deb/ rpm/ containers/ helm/ compose/ systemd/
+├─ tak-gov/           # git-ignored local tak.gov downloads (never committed)
 ├─ testdata/          # golden CoT, protobuf and Marti captures
 └─ xtask/             # `cargo xtask dist <format>`
 ```
@@ -60,6 +62,6 @@ See [Interop-Testing](Interop-Testing). In short:
 See [Roadmap](Roadmap).
 
 ## 7. Open questions
-1. Is access to the official TAK Server Docker release (tak.gov) available for CI?
+1. ~~Is the official TAK Server available?~~ **Yes, locally:** TAK Server 5.9 and ATAK-CIV 5.9.0.4 are in `tak-gov/`. **Still open:** a private registry so that CI can pull the TAK Server image.
 2. Does GeoChat ship in M4 (TUI), or after the GUI?
 3. Which licence-compatible MIL-STD-2525 symbol set should we use (M5)?

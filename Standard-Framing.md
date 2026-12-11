@@ -20,5 +20,11 @@ Receivers must also accept **bare XML** datagrams (a first non-whitespace byte o
 - A first byte other than `0xBF` is a fatal `BadMagic` error.
 - An incomplete varint or payload means "wait for more bytes".
 
+## WebSocket (`/takproto/1`)
+- Each **binary** WebSocket message carries exactly **one v1 stream frame** (`0xBF` + varint length + TakMessage). This is a protobuf delimited message with a `0xBF` prefix.
+- There is no negotiation: the channel is v1 from the start.
+- Receivers must reject a message shorter than 2 bytes or one whose first byte is not `0xBF`, which is what WebTAK 4.10 does.
+- *Verified* against the WebTAK 4.10 client code and TAK Server 5.9 `TakProtoWebSocketHandler`.
+
 ## Version switch
 After negotiation (see [Standard-Stream-Negotiation](Standard-Stream-Negotiation)), the decoder changes version **in place**. Any bytes already buffered after the switch point are decoded as v1.

@@ -23,7 +23,9 @@
 | `type` | yes | MIL-STD-2525 hierarchy: `a`(atom)-affiliation-dimension-function… |
 | `how` | yes | e.g. `m-g` (machine GPS), `h-e` (human entered), `h-g-i-g-o` (ping) |
 | `time`, `start`, `stale` | yes | RFC 3339 UTC |
-| `access`, `qos`, `opex` | no | Pass through unchanged |
+| `access` | no (but see rule) | MIL-STD-6090 makes it required. New events should set it. A missing or empty value means `"Undefined"`. |
+| `qos`, `opex` | no | Pass through unchanged |
+| `caveat`, `releaseableTo` | no | Pass through unchanged. They map to TAK Protocol v1 fields 16 and 17. |
 
 **Affiliation** (2nd field): `p` pending, `u` unknown, `a` assumed friend, `f` friend, `n` neutral, `s` suspect, `h` hostile, `j` joker, `k` faker, `o` none, `x` other.
 **Dimension** (3rd field): `P` space, `A` air, `G` ground, `S` surface, `U` subsurface, `X` other, `F` SOF.
@@ -35,6 +37,7 @@
 ## Point
 - WGS84 `lat` and `lon`. `hae` in metres. `ce` and `le` in metres.
 - **Unknown sentinel:** `9999999.0`. Readers must fill in the sentinel when `hae`, `ce` or `le` is missing. Writers emit it as `9999999`.
+- Upstream protobuf comments use `999999` (6 nines) for unknown. Readers must treat **any value ≥ 999999** as unknown, and must relay the value unchanged.
 
 ## Detail
 - `<detail>` is open-ended. Plugins add arbitrary elements.
