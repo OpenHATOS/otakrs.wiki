@@ -12,9 +12,10 @@ Each milestone gets its own implementation plan. M0 scaffolding is in place. Pro
 | M5 | `otak-gui`; Flatpak `io.github.openhatos.Otak`, AppImage | GUI map shows ATAK units; Flatpak builds offline | not written yet |
 | M6 | Server web API + `otak-wasm` (npm + embed example) | The embed page logs in and shows live CoT. The otakrs QR and connection-package flows pass. ([RFC-0001](RFC-0001-Web-Client-API)) | not written yet |
 | M7 | Helm (OCI at GHCR), multi-arch images, signed apt and dnf repos, release automation | The release workflow publishes each supported format with smoke-test evidence, checksums, SBOMs and provenance | not written yet |
-| M8 | Mission API and sync, LDAP groups, OIDC browser login and groups, PostgreSQL, Federation v1, then v2 (gRPC) | ATAK mission sync works; federates with the official TAK Server | not written yet |
+| M8 | Mission API and sync, LDAP groups, OIDC browser login and groups, PostgreSQL | ATAK mission sync works; LDAP and OIDC group mappings and PostgreSQL parity pass their acceptance matrix | not written yet |
+| M9 | Federation v1, then v2 (gRPC) | Federates with the official TAK Server over v1 and v2 | not written yet |
 
-See the [research backlog and spike plan](Research-Backlog-and-Spike-Plan) for open decisions, source links and milestone tracking.
+See the [research backlog and spike plan](Research-Backlog-and-Spike-Plan) for open decisions, source links and milestone tracking. Work is tracked on the [OTAKrs project](https://github.com/orgs/OpenHATOS/projects/3): each milestone has a tracker issue with research, workstream epics and a sign-off issue that writes the next plan. Ordering uses GitHub blocked-by links.
 
 ## Packaging matrix (target state)
 | | binstall | deb | rpm | Flatpak | AppImage | OCI | Helm | Compose | npm |

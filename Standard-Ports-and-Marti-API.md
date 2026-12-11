@@ -8,10 +8,10 @@
 | 8089 | TLS | CoT stream | mTLS | M3 |
 | 8090 | TLS | CoT stream with LDAP username/password (upstream option) | TLS + LDAP | M8 |
 | 8443 | HTTPS | Marti REST, web UI | mTLS, or a session (web) | M3 / M6 |
-| 8444 | HTTPS | Federation HTTPS connector (federation truststore) | mTLS (federate) | M8 |
+| 8444 | HTTPS | Federation HTTPS connector (federation truststore) | mTLS (federate) | M9 |
 | 8446 | HTTPS | Enrollment + Marti | HTTP Basic | M3 |
-| 9000 | TLS | Federation v1 (CoT stream) | mTLS (federate) | M8 |
-| 9001 | gRPC/TLS | Federation v2 | mTLS (federate) | M8 |
+| 9000 | TLS | Federation v1 (CoT stream) | mTLS (federate) | M9 |
+| 9001 | gRPC/TLS | Federation v2 | mTLS (federate) | M9 |
 
 ## Marti endpoints (MVP set)
 | Method & path | Purpose | Milestone |

@@ -271,9 +271,9 @@ Record the staging matrix, results, and gaps for signing, smoke tests, checksums
 
 [Spike #17](https://github.com/OpenHATOS/otakrs/issues/17)
 
-## M8 Missions, Identity and Federation
+## M8 Missions, Identity and Storage
 
-Gather minimum mission, identity, storage and federation scenarios before estimating those workstreams.
+Gather minimum mission, identity and storage scenarios before estimating those workstreams.
 
 [Tracking issue #29](https://github.com/OpenHATOS/otakrs/issues/29) · [GitHub milestone](https://github.com/OpenHATOS/otakrs/milestone/9)
 
@@ -304,6 +304,12 @@ Document representative group mappings and persistence cases, an acceptance matr
 [Roadmap](https://github.com/OpenHATOS/otakrs/wiki/Roadmap) · [ADR 0006 Storage SQLite Default Postgres Optional](https://github.com/OpenHATOS/otakrs/wiki/ADR-0006-Storage-SQLite-Default-Postgres-Optional) · [Research TAK gov Artifacts](https://github.com/OpenHATOS/otakrs/wiki/Research-TAK-gov-Artifacts)
 
 [Spike #19](https://github.com/OpenHATOS/otakrs/issues/19)
+
+## M9 Federation
+
+Characterize federation with the official TAK Server before estimating the federation workstreams.
+
+[Tracker issue #126](https://github.com/OpenHATOS/otakrs/issues/126) · [GitHub milestone](https://github.com/OpenHATOS/otakrs/milestone/10)
 
 ### Characterize the minimum federation flows
 
