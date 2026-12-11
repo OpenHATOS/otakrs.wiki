@@ -113,13 +113,15 @@ The [Roadmap](https://github.com/OpenHATOS/otakrs/wiki/Roadmap) is the source of
 
 ## 5. Current state and the M0 critical path
 
-M0 is in progress. Only the scaffold exists. Completed research: [#3](https://github.com/OpenHATOS/otakrs/issues/3) capture lab, [#11](https://github.com/OpenHATOS/otakrs/issues/11) certificate enrollment, and the [#15](https://github.com/OpenHATOS/otakrs/issues/15) symbol evidence pass. The remaining spikes create the evidence that the M0 tasks depend on.
+M0 is in progress. Only the scaffold exists. Completed research: [#3](https://github.com/OpenHATOS/otakrs/issues/3) capture lab, [#7](https://github.com/OpenHATOS/otakrs/issues/7) toolchain, [#11](https://github.com/OpenHATOS/otakrs/issues/11) certificate enrollment, and the [#15](https://github.com/OpenHATOS/otakrs/issues/15) symbol evidence pass. The remaining spikes create the evidence that the M0 tasks depend on.
 
 **Agent-actionable now**
 
 | Issue | Description |
 |---|---|
-| [#7](https://github.com/OpenHATOS/otakrs/issues/7) | Protocol dependency and fuzz toolchain. Unblocks #39/#44. |
+| [#4](https://github.com/OpenHATOS/otakrs/issues/4) | CoT XML fidelity and timestamp boundaries. Ready after #3. |
+| [#5](https://github.com/OpenHATOS/otakrs/issues/5) | Repeated detail and protobuf field presence. Needs an RFC or capture before #45 freezes the conversion API. |
+| [#6](https://github.com/OpenHATOS/otakrs/issues/6) | Stream negotiation and decoder buffering. Ready after #3. |
 | [#8](https://github.com/OpenHATOS/otakrs/issues/8), [#9](https://github.com/OpenHATOS/otakrs/issues/9) | M1 spikes. Start early because [#22](https://github.com/OpenHATOS/otakrs/issues/22) blocks Plan-M1 [#61](https://github.com/OpenHATOS/otakrs/issues/61). |
 | [#15](https://github.com/OpenHATOS/otakrs/issues/15) | M5 GUI spike. Evidence collected; the symbol-source decision is pending. Feeds epic [#106](https://github.com/OpenHATOS/otakrs/issues/106). |
 | [#32](https://github.com/OpenHATOS/otakrs/issues/32), [#33](https://github.com/OpenHATOS/otakrs/issues/33) | Project workflow. #32's blocker #31 is closed. |
@@ -141,7 +143,7 @@ M0 is in progress. Only the scaffold exists. Completed research: [#3](https://gi
 
 **Critical path**
 
-`#3 → #4 → #39 → #40 → #41 → #45 → #49/#50 → #57 → #59 → #60 → #61`, with `#61` also blocked by `#22`. This table is the authoritative M0 dependency set; it is derived from native blocked-by links.
+`#3 → #4 → #39 → #40 → #41 → #45 → #49/#50 → #57 → #59 → #60 → #61`, with `#61` also blocked by `#22`. `#3` and `#7` are closed; `#4`, `#5`, `#6` and `#44` are Ready. This table is the authoritative M0 dependency set; it is derived from native blocked-by links.
 
 | Issue | Blocked by |
 |---|---|
