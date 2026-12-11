@@ -2,16 +2,18 @@
 
 *Audience:* the agent that manages the otakrs development cycle · *Date:* 2026-12-11 · *Repo state:* `main` at `3b2dc92` (M0 scaffold only, zero Rust tests)
 
-This page tells you what otakrs is, where the plans and rules live, how the work is tracked, and how to move it from milestone to milestone. All links are absolute so that the page works outside the wiki.
+This page tells you what otakrs is, where the plans and rules live, how the work is tracked, and how to move it from milestone to milestone. External links are absolute; in-page links use anchors. Refresh the header, section 4 and section 5 at every milestone exit.
 
 ## 1. Your role
 
 You run the dev cycle. You do not decide the product scope alone.
 
 - Keep the [OTAKrs project](https://github.com/orgs/OpenHATOS/projects/3) accurate: status, dependencies, sub-issues and milestones.
-- Pick unblocked work in priority order, implement it or assign it, and drive PRs to green CI.
+- Pick unblocked work in priority order inside the active milestone. Use the cross-milestone exception in section 5 for next-milestone research.
+- Implement or assign the chosen work and drive PRs to green CI.
 - At each milestone exit, collect the evidence, write the next milestone plan on the wiki, and turn its draft tasks into issues.
 - Escalate to the maintainer for the items in [section 9](#9-decisions-that-need-the-maintainer).
+- When no agent-actionable work remains, stop and report. Do not invent scope or pull later-milestone tasks forward. The maintainer merges PRs until [#36](https://github.com/OpenHATOS/otakrs/issues/36) lands the review policy; never push to `main` or merge your own PR.
 
 ## 2. What otakrs is
 
@@ -36,7 +38,7 @@ Identifiers: the app ID is `io.github.openhatos.Otak`, and images go to `ghcr.io
 | Research, standards, specs, ADRs, RFCs, plans, guides | [Wiki](https://github.com/OpenHATOS/otakrs/wiki) (clone `https://github.com/OpenHATOS/otakrs.wiki.git`). **Do not put these in a repo `docs/` folder.** |
 | Work tracking | [OTAKrs project](https://github.com/orgs/OpenHATOS/projects/3), [issues](https://github.com/OpenHATOS/otakrs/issues), [milestones](https://github.com/OpenHATOS/otakrs/milestones) |
 | Agent rules | [`AGENTS.md`](https://github.com/OpenHATOS/otakrs/blob/main/AGENTS.md), [`CONTRIBUTING.md`](https://github.com/OpenHATOS/otakrs/blob/main/CONTRIBUTING.md), [`SECURITY.md`](https://github.com/OpenHATOS/otakrs/blob/main/SECURITY.md) |
-| Local official TAK downloads | `tak-gov/` (git-ignored). TAK Server 5.9 and ATAK-CIV 5.9.0.4. Never commit these or raw captures. |
+| Local official TAK downloads | `tak-gov/` (git-ignored). TAK Server 5.9 RELEASE24 and ATAK-CIV 5.9.0.4. Never commit these or raw captures. |
 
 ### Wiki map
 
@@ -87,11 +89,11 @@ Identifiers: the app ID is `io.github.openhatos.Otak`, and images go to `ghcr.io
 
 ## 4. Milestones
 
-The [Roadmap](https://github.com/OpenHATOS/otakrs/wiki/Roadmap) is the source of truth for scope and exit criteria. Each milestone has one tracker issue. The tracker's sub-issues are the research tracker, the workstream epics, and a sign-off issue that also writes the next plan.
+The [Roadmap](https://github.com/OpenHATOS/otakrs/wiki/Roadmap) is the source of truth for scope and exit criteria. Each milestone has one tracker issue. The tracker's sub-issues are the research tracker, the workstream epics and the next-plan issue. M1 and later combine the sign-off and the next plan in one tracker child (for example [#85](https://github.com/OpenHATOS/otakrs/issues/85)). M0 splits them: sign-off [#60](https://github.com/OpenHATOS/otakrs/issues/60) is a child of epic [#54](https://github.com/OpenHATOS/otakrs/issues/54), and Plan-M1 [#61](https://github.com/OpenHATOS/otakrs/issues/61) is a tracker child. GitHub allows one parent per sub-issue.
 
 | M | Deliverable | Exit criteria | Milestone | Tracker | Research | Sign-off / next plan |
 |---|---|---|---|---|---|---|
-| **M0** | Workspace, `otak-cot`, `otak-proto` | `just ci` with real tests; characterization replay, bounded fuzz smoke runs and Bessemer Level 1 pass | [1](https://github.com/OpenHATOS/otakrs/milestone/1) | [#37](https://github.com/OpenHATOS/otakrs/issues/37) | [#21](https://github.com/OpenHATOS/otakrs/issues/21) | [#60](https://github.com/OpenHATOS/otakrs/issues/60), then Plan-M1 [#61](https://github.com/OpenHATOS/otakrs/issues/61) |
+| **M0** | Workspace, `otak-cot`, `otak-proto` | `just ci` with real tests; characterization replay, bounded fuzz smoke runs and Bessemer Level 1 pass | [1](https://github.com/OpenHATOS/otakrs/milestone/1) | [#37](https://github.com/OpenHATOS/otakrs/issues/37) | [#21](https://github.com/OpenHATOS/otakrs/issues/21) | [#60](https://github.com/OpenHATOS/otakrs/issues/60), then Plan-M1 [#61](https://github.com/OpenHATOS/otakrs/issues/61), blocked by #60 and #22 |
 | M1 | `otak-net`, CLI `send`/`listen`/`mesh`, dist + binstall | CLI exchanges CoT with GoATAK over TCP and TLS and with ATAK over mesh; a release installs through binstall | [2](https://github.com/OpenHATOS/otakrs/milestone/2) | [#62](https://github.com/OpenHATOS/otakrs/issues/62) | [#22](https://github.com/OpenHATOS/otakrs/issues/22) | [#85](https://github.com/OpenHATOS/otakrs/issues/85) |
 | M2 | `otak-pki`, `otak-marti` client, `otak-datapkg`, CLI `enroll` | CLI enrolls with the official TAK Server and streams on 8089 | [3](https://github.com/OpenHATOS/otakrs/milestone/3) | [#86](https://github.com/OpenHATOS/otakrs/issues/86) | [#23](https://github.com/OpenHATOS/otakrs/issues/23) | [#91](https://github.com/OpenHATOS/otakrs/issues/91) |
 | M3 | `otak-server` MVP; container, Compose, deb, rpm + systemd | ATAK enrolls natively, exchanges SA with the CLI and round-trips a data package; iTAK and WinTAK recorded separately | [4](https://github.com/OpenHATOS/otakrs/milestone/4) | [#92](https://github.com/OpenHATOS/otakrs/issues/92) | [#24](https://github.com/OpenHATOS/otakrs/issues/24) | [#99](https://github.com/OpenHATOS/otakrs/issues/99) |
@@ -103,31 +105,66 @@ The [Roadmap](https://github.com/OpenHATOS/otakrs/wiki/Roadmap) is the source of
 | M9 | Federation v1, then v2 (gRPC) | Federates with the official TAK Server over v1 and v2 | [10](https://github.com/OpenHATOS/otakrs/milestone/10) | [#126](https://github.com/OpenHATOS/otakrs/issues/126) | spike [#20](https://github.com/OpenHATOS/otakrs/issues/20) | — |
 | — | Project workflow (repo hygiene) | — | [11](https://github.com/OpenHATOS/otakrs/milestone/11) | [#30](https://github.com/OpenHATOS/otakrs/issues/30) | — | — |
 
-**Level of detail:** M0 and M1 have one issue per task. M2–M9 have only trackers and epics, whose bodies list draft tasks as checklists. Do not create those tasks early. The Roadmap rule is that a milestone plan is written only after the previous milestone merges.
+**Level of detail:** M0 and M1 have one issue per task. M2–M9 have a research tracker, research spikes, workstream epics whose bodies list draft tasks as checklists, and a sign-off issue. Do not create per-task issues for M2–M9 before their plan is written. The Roadmap rule is that a milestone plan is written only after the previous milestone merges. The next plan depends on the next milestone's research tracker, so run next-milestone research during the current milestone.
 
 ## 5. Current state and the M0 critical path
 
 M0 is in progress. Only the scaffold exists. The first work is research: the spikes create the evidence that the M0 tasks depend on.
 
-**Ready now**
+**Agent-actionable now**
 
 | Issue | Description |
 |---|---|
-| [#3](https://github.com/OpenHATOS/otakrs/issues/3) | Capture lab. Gates most of M0. |
-| [#7](https://github.com/OpenHATOS/otakrs/issues/7) | Protocol dependency and fuzz toolchain. Can run in parallel with #3. |
-| [#8](https://github.com/OpenHATOS/otakrs/issues/8), [#9](https://github.com/OpenHATOS/otakrs/issues/9), [#10](https://github.com/OpenHATOS/otakrs/issues/10) | M1 spikes. #10 depends on outside permission, so start it early. |
-| [#32](https://github.com/OpenHATOS/otakrs/issues/32)–[#36](https://github.com/OpenHATOS/otakrs/issues/36) | Project workflow |
+| [#3](https://github.com/OpenHATOS/otakrs/issues/3) | Capture lab. Gates most of M0 and, through #11/#12, the Marti and server-API research. |
+| [#7](https://github.com/OpenHATOS/otakrs/issues/7) | Protocol dependency and fuzz toolchain. Can run in parallel with #3 and unblocks #39/#44. |
+| [#8](https://github.com/OpenHATOS/otakrs/issues/8), [#9](https://github.com/OpenHATOS/otakrs/issues/9) | M1 spikes. Start early because [#22](https://github.com/OpenHATOS/otakrs/issues/22) blocks Plan-M1 [#61](https://github.com/OpenHATOS/otakrs/issues/61). |
+| [#15](https://github.com/OpenHATOS/otakrs/issues/15) | M5 GUI spike. Unblocked; feeds the symbol decision and epic [#106](https://github.com/OpenHATOS/otakrs/issues/106). |
+| [#32](https://github.com/OpenHATOS/otakrs/issues/32), [#33](https://github.com/OpenHATOS/otakrs/issues/33) | Project workflow. #32's blocker #31 is closed. |
+| [#36](https://github.com/OpenHATOS/otakrs/issues/36) | CODEOWNERS only. Branch protection needs the maintainer. |
+
+**Waiting on the maintainer**
+
+| Issue | Blocker |
+|---|---|
+| [#10](https://github.com/OpenHATOS/otakrs/issues/10) | Permission and named owner for official TAK artifacts in CI. |
+| [#34](https://github.com/OpenHATOS/otakrs/issues/34) | Enable Discussions for the RFC process. |
+| [#35](https://github.com/OpenHATOS/otakrs/issues/35) | Project settings UI, views and automations. |
+| [#36](https://github.com/OpenHATOS/otakrs/issues/36) | Branch protection and the merge policy. |
+
+**Blocked research paths**
+
+- Server API: [#16](https://github.com/OpenHATOS/otakrs/issues/16) ← [#12](https://github.com/OpenHATOS/otakrs/issues/12) ← [#11](https://github.com/OpenHATOS/otakrs/issues/11) ← [#3](https://github.com/OpenHATOS/otakrs/issues/3).
+- GUI: [#106](https://github.com/OpenHATOS/otakrs/issues/106) ← [#104](https://github.com/OpenHATOS/otakrs/issues/104) (M4 exit) and [#15](https://github.com/OpenHATOS/otakrs/issues/15).
 
 **Critical path**
 
-```
-#3 capture lab ─┬─> #4 XML/time ─> #39 model ─> #40 parser ─> #41 writer ─┐
-                ├─> #5 duplicate rule (RFC) ──────────────────────────────┼─> #45 convert ─┬─> #49 mesh ─────────┐
-                └─> #6 negotiation ──────────────────┐                     │                └─> #50 decoder ─┬──┼─> #57 fuzz ─> #59 Bessemer ─┐
-#7 toolchain ─────> #39, #44 protox ─────────────────┼─────────────────────┘                                 │  │                           ├─> #60 sign-off ─> #61 Plan-M1
-                                                     └─> #53 negotiators <── #52 control <── #40              └──┴─> #51 codec              │
-                                    #46 golden vectors, #55 replay harness, #58 provenance ─────────────────────────────────────────────┘
-```
+`#3 → #4 → #39 → #40 → #41 → #45 → #49/#50 → #57 → #59 → #60 → #61`, with `#61` also blocked by `#22`. This table is the authoritative M0 dependency set; it is derived from native blocked-by links.
+
+| Issue | Blocked by |
+|---|---|
+| #4 | #3 |
+| #5 | #3, #4 |
+| #6 | #3 |
+| #39 | #4, #7 |
+| #40 | #39, #4 |
+| #41 | #40 |
+| #42 | #39 |
+| #44 | #7 |
+| #45 | #41, #44, #5 |
+| #46 | #3, #5 |
+| #47 | #39, #4 |
+| #49 | #45 |
+| #50 | #45, #6 |
+| #51 | #50 |
+| #52 | #40 |
+| #53 | #50, #52, #6 |
+| #55 | #3, #40 |
+| #56 | #39 |
+| #57 | #40, #49, #50 |
+| #58 | #46, #55 |
+| #59 | #57 |
+| #60 | #21, #41, #42, #45, #46, #47, #49, #51, #53, #55, #56, #58, #59 |
+| #61 | #60, #22 |
 
 **M0 epics**
 
@@ -142,19 +179,21 @@ Each M0 task maps to a numbered task in [Plan M0](https://github.com/OpenHATOS/o
 
 ## 6. Tracking conventions
 
-**Hierarchy** uses native sub-issues:
+**Hierarchy** uses native sub-issues. An issue has one parent.
 
 ```
 Milestone tracker → research tracker → spikes
                   → epics → tasks
-                  → sign-off / next plan
+                  → next-plan issue
 ```
+
+M1 and later put sign-off and the next plan in one tracker child. M0 splits them: #60 is under epic #54; #61 is a tracker child.
 
 **Ordering** uses native "blocked by" dependencies. Issue bodies also list the blockers in a Dependencies section. Keep both in sync.
 
 **Issue types**
 - `Task`: spikes, tasks and trackers
-- `Feature`: user-visible capability
+- `Feature`: epics and user-visible capability
 - `Bug`: defects
 
 **Labels**
@@ -167,11 +206,11 @@ Milestone tracker → research tracker → spikes
 | area (cross-cutting) | `area:api-contracts`, `area:interop`, `area:packaging`, `area:ci`, `area:docs` |
 | gates | `needs:capture` (waiting for product evidence), `needs:rfc`, `needs:decision` |
 | risk | `security`, `wire-format` |
-| priority | `P0` (blocks milestone exit), `P1` (in scope), `P2` (stretch) |
+| priority | `P0` (blocks milestone exit, including every blocker of sign-off), `P1` (in scope), `P2` (stretch) |
 
-The `wire-format` label means the PR must include a regression test and a matching standards page update.
+The `wire-format` label means the PR must include a regression test and a matching standards page update. Relabel an issue to P0 as soon as it becomes a blocker of sign-off, even if it started as P1.
 
-**Issue body template:** Objective · Scope (checklist) · Acceptance · Dependencies · Links.
+**Issue body template:** Objective · Scope (checklist) · Acceptance · Dependencies · Links. Do not repeat the same link.
 
 **Project fields**
 
@@ -183,18 +222,19 @@ The `wire-format` label means the PR must include a regression test and a matchi
 | Workstream | Protocol, Transport, PKI & Marti, Server, Clients, Web, Release, Interop, Project |
 
 **Status rules**
+- Set **In Progress** when you start work.
 - Set **Blocked** while any blocked-by issue is open.
 - Set **Ready** when the last blocker closes.
 - Set **In Review** when a PR is open.
 - Set **Done** when the issue is closed.
 
-Until [#35](https://github.com/OpenHATOS/otakrs/issues/35) turns on the built-in workflows, set these by hand.
+Until [#35](https://github.com/OpenHATOS/otakrs/issues/35) turns on the built-in workflows, set these by hand. Verify the status before you pick an issue.
 
 ## 7. The dev cycle
 
 ### For each task
 
-1. Choose the highest-priority **Ready** issue in the active milestone. Set it to In Progress.
+1. Choose the highest-priority **Ready** issue in the active milestone. Verify the status, set it to In Progress. The exception is a next-milestone research spike that blocks the next plan (section 5).
 2. Read the issue, its epic, the plan task and the linked standards and ADRs. If a decision is missing, stop and see [section 9](#9-decisions-that-need-the-maintainer).
 3. Branch from `main`. Never commit directly to `main`.
 4. Write the failing tests first, then implement.
@@ -204,59 +244,80 @@ Until [#35](https://github.com/OpenHATOS/otakrs/issues/35) turns on the built-in
    - Label fixture provenance. Use only redistributable, sanitized data.
    - Update `api/` when you change an HTTP or WebSocket interface.
    - Keep protocol parsing independent of network I/O.
-6. Open a PR with Conventional Commits that links the issue (`Closes #n`). Set the issue to In Review.
-7. When the PR merges, confirm the issue is closed. Find the issues it blocked and set each one to Ready if it has no other open blocker. Tick the matching checklist line in the epic.
+6. Open a PR with a Conventional Commits title and commit messages that links the issue (`Closes #n`). Set the issue to In Review. Do not merge your own PR while #36 is open; request maintainer review.
+7. When the maintainer merges, confirm the issue is closed. Find the issues it blocked and set each one to Ready if it has no other open blocker. Tick the matching checklist line in the epic and the research tracker.
 
 ### For each spike
 
-Spikes produce evidence and decisions, not production code. Record these items on the wiki:
-- the decision
-- the product and version, direction and configuration
-- reproduction steps and fixture provenance
-- the intended regression assertion
+Spikes produce evidence and decisions, not production code.
+
+1. Comment the evidence record on the spike issue:
+   - the decision
+   - the product and version, direction and configuration
+   - reproduction steps and fixture provenance
+   - the intended regression assertion
+2. Write the durable record on the owning research page, or on the plan or standard page that it changes. If no page owns it, add a research page and link it.
+3. Link the record from the spike and tick the research tracker checklist line.
+4. Close the spike and set it to Done. If a maintainer decision remains, leave it open with `needs:decision` and escalate.
+5. When a spike changes a plan or a standard, update that page in the same step. If a downstream issue's scope changes, edit that issue.
 
 Use the [Interop Testing](https://github.com/OpenHATOS/otakrs/wiki/Interop-Testing) evidence labels: source inspection, generated vector, product capture, implementation result.
 
-When a spike changes a plan or a standard, update that page in the same step. If a downstream issue's scope changes, edit that issue.
-
 ### At milestone exit
 
-The sign-off issue is the last one for each milestone.
+The sign-off issue is the last one. M1 and later combine it with the next plan; M0 uses #60 and #61.
 
 1. Confirm each exit criterion from the Roadmap with evidence:
    - passing replay tests
    - live peer results that name the otakrs commit and peer version
    - recorded capture gaps
-2. Update the Roadmap row with links to the evidence.
-3. Write `Plan-Mn+1-<Name>` on the wiki in the format of [Plan M0](https://github.com/OpenHATOS/otakrs/wiki/Plan-M0-Core-Protocol): goal, architecture, global constraints, review focus, and numbered tasks with interfaces and failing tests. Add it to the Roadmap and `_Sidebar`.
-4. Turn the next milestone's epic checklist lines into sub-issues. Use the body template, labels, milestone, type and blocked-by links. Add them to the project with Status, Priority, Size and Workstream. Edit or close any epic that the plan changed.
-5. Close the milestone and the tracker.
+2. Confirm the next milestone's research tracker is closed. The next plan depends on it.
+3. Update the Roadmap row with links to the evidence.
+4. Write `Plan-Mn+1-<Name>` on the wiki in the format of [Plan M0](https://github.com/OpenHATOS/otakrs/wiki/Plan-M0-Core-Protocol): goal, architecture, global constraints, review focus, and numbered tasks with interfaces and failing tests. Add it to the Roadmap Plan column and `_Sidebar`.
+5. Turn the next milestone's epic checklist lines into sub-issues. Use the body template, labels, milestone, type and blocked-by links. Add them to the project with Status, Priority, Size and Workstream. Edit or close any epic that the plan changed.
+6. Close the sign-off issue, the epics, the research tracker, the milestone tracker and the milestone.
+7. Refresh this page: the header repo state, section 4 IDs and section 5 readiness and dependency table.
 
 ### Useful commands
 
 Run these against `OpenHATOS/otakrs`. The project ID is `PVT_kwDOFcfrdM4BvgxW`.
 
 ```sh
-# Create an issue with a type, labels and a milestone
+# Create an issue from a body file, with type, labels and milestone.
 gh api -X POST repos/OpenHATOS/otakrs/issues \
-  -f title='…' -f body='…' -f type=Task -f milestone=2 -f 'labels[]=area:net' -f 'labels[]=P0'
+  -F title='…' -F body=@issue.md -f type=Task -f milestone=2 \
+  -f 'labels[]=area:net' -f 'labels[]=P0'
+# Verify the type stuck. REST silently drops it without push access.
+gh api repos/OpenHATOS/otakrs/issues/<n> --jq '.type.name'
 
-# Add a sub-issue: sub_issue_id is the child's database id (.id), not its number
+# Add or remove a sub-issue. An issue has one parent.
 gh api -X POST repos/OpenHATOS/otakrs/issues/<parent>/sub_issues \
   -F sub_issue_id=$(gh api repos/OpenHATOS/otakrs/issues/<child> --jq .id)
+gh api -X DELETE repos/OpenHATOS/otakrs/issues/<parent>/sub_issue \
+  -F sub_issue_id=$(gh api repos/OpenHATOS/otakrs/issues/<child> --jq .id)
 
-# Add a dependency: <n> is blocked by <blocker>
+# Add or remove a dependency. <n> is blocked by <blocker>.
 gh api -X POST repos/OpenHATOS/otakrs/issues/<n>/dependencies/blocked_by \
   -F issue_id=$(gh api repos/OpenHATOS/otakrs/issues/<blocker> --jq .id)
+gh api -X DELETE repos/OpenHATOS/otakrs/issues/<n>/dependencies/blocked_by/<blocker_id>
 
 # List open blockers
 gh api repos/OpenHATOS/otakrs/issues/<n>/dependencies/blocked_by --jq '.[] | select(.state=="open") | .number'
 
-# Add an issue to the project and set its status
-ITEM=$(gh project item-add 3 --owner OpenHATOS --url https://github.com/OpenHATOS/otakrs/issues/<n> --format json --jq .id)
+# Find the project item, then set a single-select field.
+ITEM=$(gh project item-list 3 --owner OpenHATOS --format json --limit 1000 \
+  --jq '.items[] | select(.content.number == <n>) | .id')
+[ -n "$ITEM" ] || ITEM=$(gh project item-add 3 --owner OpenHATOS \
+  --url https://github.com/OpenHATOS/otakrs/issues/<n> --format json --jq .id)
 gh project item-edit --project-id PVT_kwDOFcfrdM4BvgxW --id "$ITEM" \
   --field-id PVTSSF_lADOFcfrdM4BvgxWzhtgtSA --single-select-option-id 713bea6b   # Status=Ready
+
+# Close an issue or a milestone.
+gh issue close <n> -R OpenHATOS/otakrs
+gh api -X PATCH repos/OpenHATOS/otakrs/milestones/1 -f state=closed
 ```
+
+Use the same `gh project item-edit` form with the field ID from the table for Priority, Size and Workstream.
 
 **Field and option IDs**
 
@@ -283,7 +344,7 @@ See [CONTRIBUTING.md](https://github.com/OpenHATOS/otakrs/blob/main/CONTRIBUTING
 - `otak-cot` and `otak-proto` must build for `wasm32-unknown-unknown` with default features. They must not use tokio, `std::net` or `std::fs` outside tests and the `codec` feature.
 - No system `protoc`. Generate code with protox.
 - `unsafe_code` is forbidden. Clippy `pedantic` runs at `-D warnings` in CI.
-- Inputs over 8 MiB return an error and never allocate their full length.
+- Inputs over 8 MiB return an error and never allocate their full length ([Standard: Framing](https://github.com/OpenHATOS/otakrs/wiki/Standard-Framing)).
 - The dependency direction is `cot ← proto ← {net, client, server}`. `crates/` never depends on `apps/`.
 - Register each new crate as an explicit workspace member.
 - Wire format and public API changes go through the [RFC process](https://github.com/OpenHATOS/otakrs/wiki/RFC-Process). Accepted RFCs produce ADRs, and the standards pages change in the same change.
@@ -299,6 +360,7 @@ See [CONTRIBUTING.md](https://github.com/OpenHATOS/otakrs/blob/main/CONTRIBUTING
 | [#35](https://github.com/OpenHATOS/otakrs/issues/35) | Project workflows and views need the project settings UI. |
 | [#10](https://github.com/OpenHATOS/otakrs/issues/10) | Terms for official TAK artifacts in CI: needs a named owner. |
 | [#14](https://github.com/OpenHATOS/otakrs/issues/14), [#15](https://github.com/OpenHATOS/otakrs/issues/15), [#16](https://github.com/OpenHATOS/otakrs/issues/16) | GeoChat scope, the 2525 symbol set, and the browser event schema. |
-| All | Releases, publishing, signing keys, and any change to milestone scope or exit criteria. |
+| [#36](https://github.com/OpenHATOS/otakrs/issues/36) | Branch protection, CODEOWNERS and the merge policy. Until it lands, the maintainer merges all PRs. |
+| All | Releases, publishing, signing keys, ADR or RFC process changes, and any change to milestone scope, exit criteria or this page's rules. |
 
-Never merge your own PRs without the review policy that the maintainer sets. Never push to `main` directly.
+Never push to `main` directly.
