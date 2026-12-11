@@ -17,6 +17,8 @@ The time boxes below are estimates. Bring forward evidence collection where acce
 
 Establish the named peer baseline, then land replay coverage with the first codec and negotiation slices. M0 sign-off includes real CI tests, bounded fuzz smoke runs and Bessemer Level 1.
 
+[Tracking issue #21](https://github.com/OpenHATOS/otakrs/issues/21) · [GitHub milestone](https://github.com/OpenHATOS/otakrs/milestone/1)
+
 ### Establish the TAK capture lab
 
 **Time box** · ½–1 day
@@ -28,6 +30,8 @@ Boot the pinned local TAK Server 5.9 Release 24 and ATAK-CIV 5.9.0.4 on an isola
 Record exact builds, configuration, capture procedure, producing peer, and fixture redistribution status. Produce a reproducible position report or record the access blocker and an independent generator.
 
 [Interop Testing](https://github.com/OpenHATOS/otakrs/wiki/Interop-Testing) · [Characterization Testing](https://github.com/OpenHATOS/otakrs/wiki/Characterization-Testing) · [Research TAK gov Artifacts](https://github.com/OpenHATOS/otakrs/wiki/Research-TAK-gov-Artifacts)
+
+[Spike #3](https://github.com/OpenHATOS/otakrs/issues/3)
 
 ### Define CoT XML fidelity and timestamp boundaries
 
@@ -41,6 +45,8 @@ Document what survives byte for byte and what survives semantically. Decide roun
 
 [Standard CoT XML](https://github.com/OpenHATOS/otakrs/wiki/Standard-CoT-XML) · [ADR 0001 Lossless Detail Model](https://github.com/OpenHATOS/otakrs/wiki/ADR-0001-Lossless-Detail-Model) · [Plan M0 Core Protocol](https://github.com/OpenHATOS/otakrs/wiki/Plan-M0-Core-Protocol)
 
+[Spike #4](https://github.com/OpenHATOS/otakrs/issues/4)
+
 ### Resolve repeated detail and protobuf field presence
 
 **Time box** · 1 day
@@ -52,6 +58,8 @@ Compare XML and v1 encodings of the same synthetic position report. Check repeat
 Resolve the first-occurrence promotion rule against XML receiver precedence with a capture or RFC. Update the standard and produce an independent golden vector that demonstrates the agreed behavior.
 
 [Standard TAK Protocol v1](https://github.com/OpenHATOS/otakrs/wiki/Standard-TAK-Protocol-v1) · [Plan M0 Core Protocol](https://github.com/OpenHATOS/otakrs/wiki/Plan-M0-Core-Protocol) · [RFC Process](https://github.com/OpenHATOS/otakrs/wiki/RFC-Process)
+
+[Spike #5](https://github.com/OpenHATOS/otakrs/issues/5)
 
 ### Validate stream negotiation and decoder buffering
 
@@ -65,6 +73,8 @@ Produce a replay transcript. Decide when the switch commits, which v0 bytes coun
 
 [Standard Stream Negotiation](https://github.com/OpenHATOS/otakrs/wiki/Standard-Stream-Negotiation) · [Standard Framing](https://github.com/OpenHATOS/otakrs/wiki/Standard-Framing) · [Characterization Testing](https://github.com/OpenHATOS/otakrs/wiki/Characterization-Testing)
 
+[Spike #6](https://github.com/OpenHATOS/otakrs/issues/6)
+
 ### Prove the protocol dependency and fuzz toolchain
 
 **Time box** · ½–1 day
@@ -77,9 +87,13 @@ Record compatible versions and features or identify the specific constraint that
 
 [Plan M0 Core Protocol](https://github.com/OpenHATOS/otakrs/wiki/Plan-M0-Core-Protocol) · [ADR 0002 Own Proto Definitions](https://github.com/OpenHATOS/otakrs/wiki/ADR-0002-Own-Proto-Definitions) · [Development Guide](https://github.com/OpenHATOS/otakrs/wiki/Development-Guide)
 
+[Spike #7](https://github.com/OpenHATOS/otakrs/issues/7)
+
 ## M1 Transport and CLI
 
 Prove peer transport and release installation before estimating the M1 implementation. Start the official-artifact CI investigation early as a separate follow-up.
+
+[Tracking issue #22](https://github.com/OpenHATOS/otakrs/issues/22) · [GitHub milestone](https://github.com/OpenHATOS/otakrs/milestone/2)
 
 ### Pin and exercise GoATAK transport and ATAK mesh
 
@@ -93,6 +107,8 @@ Record the image digest, client versions, configuration, and observed ports and 
 
 [Interop Testing](https://github.com/OpenHATOS/otakrs/wiki/Interop-Testing) · [Standard Ports and Marti API](https://github.com/OpenHATOS/otakrs/wiki/Standard-Ports-and-Marti-API) · [Research TAK gov Artifacts](https://github.com/OpenHATOS/otakrs/wiki/Research-TAK-gov-Artifacts)
 
+[Spike #8](https://github.com/OpenHATOS/otakrs/issues/8)
+
 ### Dry-run CLI release ownership and binstall
 
 **Time box** · 1 day
@@ -104,6 +120,8 @@ Try a staging release handoff and install the resulting CLI artifact with binsta
 Document ownership of versioning, tagging and release creation, supported initial channels, and the staging install result.
 
 [ADR 0009 Release Tooling](https://github.com/OpenHATOS/otakrs/wiki/ADR-0009-Release-Tooling) · [Packaging Guide](https://github.com/OpenHATOS/otakrs/wiki/Packaging-Guide) · [Roadmap](https://github.com/OpenHATOS/otakrs/wiki/Roadmap)
+
+[Spike #9](https://github.com/OpenHATOS/otakrs/issues/9)
 
 ### Determine permitted CI access to official TAK artifacts
 
@@ -117,9 +135,13 @@ Record the approved source and controls or the exact open permission and owner. 
 
 [Interop Testing](https://github.com/OpenHATOS/otakrs/wiki/Interop-Testing) · [Spec Architecture](https://github.com/OpenHATOS/otakrs/wiki/Spec-Architecture) · [Research TAK gov Artifacts](https://github.com/OpenHATOS/otakrs/wiki/Research-TAK-gov-Artifacts)
 
+[Spike #10](https://github.com/OpenHATOS/otakrs/issues/10)
+
 ## M2 Enrollment Client
 
 Observe a successful native enrollment and streaming handoff before fixing client response types and trust handling.
+
+[Tracking issue #23](https://github.com/OpenHATOS/otakrs/issues/23) · [GitHub milestone](https://github.com/OpenHATOS/otakrs/milestone/3)
 
 ### Characterize certificate enrollment and mTLS handoff
 
@@ -133,9 +155,13 @@ Save sanitized method, path, status, content type and representative body fixtur
 
 [Standard Certificate Enrollment](https://github.com/OpenHATOS/otakrs/wiki/Standard-Certificate-Enrollment) · [Web Services](https://github.com/OpenHATOS/otakrs/wiki/Web-Services) · [Interop Testing](https://github.com/OpenHATOS/otakrs/wiki/Interop-Testing)
 
+[Spike #11](https://github.com/OpenHATOS/otakrs/issues/11)
+
 ## M3 Server MVP
 
 Identify the stock-client HTTP and package behavior that defines the server MVP.
+
+[Tracking issue #24](https://github.com/OpenHATOS/otakrs/issues/24) · [GitHub milestone](https://github.com/OpenHATOS/otakrs/milestone/4)
 
 ### Identify Marti calls used by stock clients
 
@@ -149,6 +175,8 @@ Produce versioned client flow records with a minimal required endpoint set and s
 
 [Web Services](https://github.com/OpenHATOS/otakrs/wiki/Web-Services) · [Interop Testing](https://github.com/OpenHATOS/otakrs/wiki/Interop-Testing) · [Standard Ports and Marti API](https://github.com/OpenHATOS/otakrs/wiki/Standard-Ports-and-Marti-API)
 
+[Spike #12](https://github.com/OpenHATOS/otakrs/issues/12)
+
 ### Characterize a native data-package round trip
 
 **Time box** · 1–2 days
@@ -161,9 +189,13 @@ Produce redistributable package and response fixtures and document required fiel
 
 [Standard Data Packages](https://github.com/OpenHATOS/otakrs/wiki/Standard-Data-Packages) · [Interop Testing](https://github.com/OpenHATOS/otakrs/wiki/Interop-Testing) · [Research TAK gov Artifacts](https://github.com/OpenHATOS/otakrs/wiki/Research-TAK-gov-Artifacts)
 
+[Spike #13](https://github.com/OpenHATOS/otakrs/issues/13)
+
 ## M4 Client Engine and TUI
 
 Settle GeoChat scope and the corresponding TUI acceptance scenarios.
+
+[Tracking issue #25](https://github.com/OpenHATOS/otakrs/issues/25) · [GitHub milestone](https://github.com/OpenHATOS/otakrs/milestone/5)
 
 ### Decide whether GeoChat ships with the TUI
 
@@ -177,9 +209,13 @@ Record whether GeoChat ships in M4 and the corresponding acceptance scenarios or
 
 [Spec Architecture](https://github.com/OpenHATOS/otakrs/wiki/Spec-Architecture) · [Roadmap](https://github.com/OpenHATOS/otakrs/wiki/Roadmap) · [Interop Testing](https://github.com/OpenHATOS/otakrs/wiki/Interop-Testing)
 
+[Spike #14](https://github.com/OpenHATOS/otakrs/issues/14)
+
 ## M5 Desktop GUI
 
 Choose the symbol assets and define offline GUI acceptance before committing to packaging and map behavior.
+
+[Tracking issue #26](https://github.com/OpenHATOS/otakrs/issues/26) · [GitHub milestone](https://github.com/OpenHATOS/otakrs/milestone/6)
 
 ### Validate symbol assets and offline GUI behavior
 
@@ -193,9 +229,13 @@ Document the selected symbol source, attribution, gaps and fallback behavior. De
 
 [Spec Architecture](https://github.com/OpenHATOS/otakrs/wiki/Spec-Architecture) · [Packaging Guide](https://github.com/OpenHATOS/otakrs/wiki/Packaging-Guide) · [Roadmap](https://github.com/OpenHATOS/otakrs/wiki/Roadmap)
 
+[Spike #15](https://github.com/OpenHATOS/otakrs/issues/15)
+
 ## M6 Web API and Wasm
 
 Confirm browser interoperability and public schema commitments before freezing the browser contract.
+
+[Tracking issue #27](https://github.com/OpenHATOS/otakrs/issues/27) · [GitHub milestone](https://github.com/OpenHATOS/otakrs/milestone/7)
 
 ### Validate browser login, streaming and event schema
 
@@ -209,9 +249,13 @@ Produce a compatibility matrix and contract fixtures. Record the legacy login en
 
 [ADR 0012 TAK Compatible Web Auth and Stream](https://github.com/OpenHATOS/otakrs/wiki/ADR-0012-TAK-Compatible-Web-Auth-and-Stream) · [RFC 0001 Web Client API](https://github.com/OpenHATOS/otakrs/wiki/RFC-0001-Web-Client-API) · [Web Services](https://github.com/OpenHATOS/otakrs/wiki/Web-Services)
 
+[Spike #16](https://github.com/OpenHATOS/otakrs/issues/16)
+
 ## M7 Distribution and Release Automation
 
 Confirm the release publishing and verification process with staging artifacts.
+
+[Tracking issue #28](https://github.com/OpenHATOS/otakrs/issues/28) · [GitHub milestone](https://github.com/OpenHATOS/otakrs/milestone/8)
 
 ### Dry-run signed distribution and deployment
 
@@ -225,9 +269,13 @@ Record the staging matrix, results, and gaps for signing, smoke tests, checksums
 
 [Roadmap](https://github.com/OpenHATOS/otakrs/wiki/Roadmap) · [Packaging Guide](https://github.com/OpenHATOS/otakrs/wiki/Packaging-Guide) · [ADR 0009 Release Tooling](https://github.com/OpenHATOS/otakrs/wiki/ADR-0009-Release-Tooling)
 
+[Spike #17](https://github.com/OpenHATOS/otakrs/issues/17)
+
 ## M8 Missions, Identity and Federation
 
 Gather minimum mission, identity, storage and federation scenarios before estimating those workstreams.
+
+[Tracking issue #29](https://github.com/OpenHATOS/otakrs/issues/29) · [GitHub milestone](https://github.com/OpenHATOS/otakrs/milestone/9)
 
 ### Define the minimum mission sync scenario
 
@@ -241,6 +289,8 @@ Record a versioned transcript and the minimum interoperability acceptance scenar
 
 [Roadmap](https://github.com/OpenHATOS/otakrs/wiki/Roadmap) · [Web Services](https://github.com/OpenHATOS/otakrs/wiki/Web-Services) · [Reference TAK Server 5.9 Endpoints](https://github.com/OpenHATOS/otakrs/wiki/Reference-TAK-Server-5.9-Endpoints)
 
+[Spike #18](https://github.com/OpenHATOS/otakrs/issues/18)
+
 ### Scope identity, groups and PostgreSQL acceptance
 
 **Time box** · 1–2 days
@@ -253,6 +303,8 @@ Document representative group mappings and persistence cases, an acceptance matr
 
 [Roadmap](https://github.com/OpenHATOS/otakrs/wiki/Roadmap) · [ADR 0006 Storage SQLite Default Postgres Optional](https://github.com/OpenHATOS/otakrs/wiki/ADR-0006-Storage-SQLite-Default-Postgres-Optional) · [Research TAK gov Artifacts](https://github.com/OpenHATOS/otakrs/wiki/Research-TAK-gov-Artifacts)
 
+[Spike #19](https://github.com/OpenHATOS/otakrs/issues/19)
+
 ### Characterize the minimum federation flows
 
 **Time box** · 1–2 days per protocol
@@ -264,3 +316,5 @@ Record one synthetic exchange for federation v1 and one for v2 with the pinned o
 Produce separate scenario records and identify what remains unknown about trust configuration, routing and compatibility.
 
 [Roadmap](https://github.com/OpenHATOS/otakrs/wiki/Roadmap) · [Interop Testing](https://github.com/OpenHATOS/otakrs/wiki/Interop-Testing) · [Research TAK gov Artifacts](https://github.com/OpenHATOS/otakrs/wiki/Research-TAK-gov-Artifacts)
+
+[Spike #20](https://github.com/OpenHATOS/otakrs/issues/20)
