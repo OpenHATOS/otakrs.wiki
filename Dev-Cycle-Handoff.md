@@ -49,6 +49,7 @@ Identifiers: the app ID is `io.github.openhatos.Otak`, and images go to `ghcr.io
 - [tak.gov Artifacts](https://github.com/OpenHATOS/otakrs/wiki/Research-TAK-gov-Artifacts)
 - [TAK Server 5.9 Endpoints](https://github.com/OpenHATOS/otakrs/wiki/Reference-TAK-Server-5.9-Endpoints) (443 upstream endpoints)
 - [TAK capture lab](https://github.com/OpenHATOS/otakrs/wiki/Research-TAK-Capture-Lab)
+- [Certificate enrollment](https://github.com/OpenHATOS/otakrs/wiki/Research-Certificate-Enrollment)
 - [MIL-STD-2525 symbols](https://github.com/OpenHATOS/otakrs/wiki/Research-MIL-STD-2525-Symbols)
 
 **Standards** (the wire rules otakrs commits to: [index](https://github.com/OpenHATOS/otakrs/wiki/Standards))

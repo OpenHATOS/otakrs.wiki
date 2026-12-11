@@ -155,6 +155,8 @@ Enroll a synthetic identity on 8446 and connect on 8089. Observe tls/config and 
 
 Save sanitized method, path, status, content type and representative body fixtures. Record trust inputs, chain ordering, and the mTLS result against the named server build.
 
+Evidence: [Certificate enrollment and mTLS handoff](Research-Certificate-Enrollment).
+
 [Standard Certificate Enrollment](https://github.com/OpenHATOS/otakrs/wiki/Standard-Certificate-Enrollment) · [Web Services](https://github.com/OpenHATOS/otakrs/wiki/Web-Services) · [Interop Testing](https://github.com/OpenHATOS/otakrs/wiki/Interop-Testing)
 
 [Spike #11](https://github.com/OpenHATOS/otakrs/issues/11)
@@ -170,6 +172,8 @@ Identify the stock-client HTTP and package behavior that defines the server MVP.
 **Time box** · 2 days for ATAK baseline, then separate peer runs
 
 Capture native onboarding, reconnect, and group visibility for ATAK. Confirm iTAK and WinTAK device or installation access and run independent checks.
+
+Current blocker: no Android device or emulator on this host; see [TAK capture lab](Research-TAK-Capture-Lab).
 
 **Exit criteria**
 
