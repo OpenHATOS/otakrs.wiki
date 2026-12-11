@@ -6,14 +6,14 @@ otak-server exposes three kinds of interface. Each one has a machine-readable sp
 |---|---|---|---|
 | [`api/openapi/marti-api.yaml`](https://github.com/OpenHATOS/otakrs/blob/main/api/openapi/marti-api.yaml) | OpenAPI 3.1 | The subset of the TAK Server Marti REST API that we implement: version, enrollment, profiles, contacts, groups, data packages | ATAK, iTAK, WinTAK, WebTAK, TAK Server clients |
 | [`api/openapi/otak-api.yaml`](https://github.com/OpenHATOS/otakrs/blob/main/api/openapi/otak-api.yaml) | OpenAPI 3.1 | `/oauth/token` (TAK-compatible) + otakrs extensions under `/otak/api/v1`: capabilities, session, enrollment tokens and QR, connection packages, browser CSR | WebTAK login flow; otak-wasm |
-| [`api/asyncapi/tak-streams.yaml`](https://github.com/OpenHATOS/otakrs/blob/main/api/asyncapi/tak-streams.yaml) | AsyncAPI 3.0 | The `/takproto/1` WebSocket, the 8089/8087 CoT stream with negotiation and ping, mesh multicast | Everything TAK |
+| [`api/asyncapi/tak-streams.yaml`](https://github.com/OpenHATOS/otakrs/blob/main/api/asyncapi/tak-streams.yaml) | AsyncAPI 3.1 | The `/takproto/1` WebSocket, the 8089/8087 CoT stream with negotiation and ping, mesh multicast | Everything TAK |
 
 ## How the specs are made and kept honest
 - **Traceability.** Every Marti operation has an `x-tak-source` (`class#method` in TAK Server 5.9) and an `x-otak-milestone`. A shape that has not yet been confirmed against a captured response carries `x-otak-verified: false`.
 - **Sources.** The specs come from the TAK Server 5.9 classes: request mappings, `@RequestParam` names and defaults, and DTO fields. See [Research-TAK-gov-Artifacts](Research-TAK-gov-Artifacts). The full list of 443 upstream endpoints is on [Reference-TAK-Server-5.9-Endpoints](Reference-TAK-Server-5.9-Endpoints).
 - **Rules.**
   - A PR that changes a handler in `otak-server` must update the matching spec.
-  - CI lints the specs (Redocly, AsyncAPI parser) and runs contract tests that send the spec examples to a test server.
+  - CI lints the specs (`redocly lint` and `asyncapi validate`; both pass as of 2026-12-11) and runs contract tests that send the spec examples to a test server.
   - `otak-marti` client types are checked against the same schemas.
 - **Rendering.** Open the files in any OpenAPI viewer. CI will publish rendered docs to GitHub Pages (M7).
 
