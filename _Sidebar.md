@@ -2,6 +2,8 @@
 
 **Research**
 - [TAK Ecosystem](Research-TAK-Ecosystem)
+- [tak.gov Artifacts](Research-TAK-gov-Artifacts)
+- [TAK Server 5.9 Endpoints](Reference-TAK-Server-5.9-Endpoints)
 
 **Standards**
 - [Index](Standards)
@@ -15,9 +17,12 @@
 
 **Specs**
 - [Architecture](Spec-Architecture)
+- [Web Services (OpenAPI)](Web-Services)
 
 **ADRs**
 - [Index](Architecture-Decision-Records)
+
+- [ADR-0012 Web auth & stream](ADR-0012-TAK-Compatible-Web-Auth-and-Stream)
 
 **RFCs**
 - [Process](RFC-Process)

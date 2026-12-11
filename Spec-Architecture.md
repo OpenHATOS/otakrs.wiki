@@ -44,7 +44,7 @@ otakrs/
 | TUI `otak-tui` | same | Contact list, CoT log, chat, marker table, connection manager |
 | GUI `otak-gui` | same | Map with 2525 symbols, self-SA from gpsd or manual position, markers, chat, data packages |
 | Server | ATAK, iTAK, WinTAK, otakrs clients, browser | Stream router with group filtering, negotiation, enrollment CA, Marti subset, connection packages and QR, web API |
-| WASM | otak-server only | Login, enrollment and package download, live CoT over WS, an optional map element ([ADR-0005](ADR-0005-Browser-Session-Transport)) |
+| WASM | otak-server, and the official TAK Server for core features | Login (`/oauth/token`), live CoT over `/takproto/1`, and on otak-server also enrollment tokens, QR codes and connection packages. Optional map element. ([ADR-0012](ADR-0012-TAK-Compatible-Web-Auth-and-Stream), [Web-Services](Web-Services)) |
 
 ## 4. Decisions
 See [Architecture Decision Records](Architecture-Decision-Records): ADR-0001 to ADR-0011.

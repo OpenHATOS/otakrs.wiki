@@ -5,12 +5,12 @@ These pages are **normative**. They describe what otakrs must emit and accept to
 | Page | Covers | Implemented in | Verified against capture |
 |---|---|---|---|
 | [CoT XML](Standard-CoT-XML) | Event schema, timestamps, sentinels, the detail model | `otak-cot` | not yet |
-| [TAK Protocol v1](Standard-TAK-Protocol-v1) | Protobuf messages, typed detail promotion | `otak-proto` | not yet |
+| [TAK Protocol v1](Standard-TAK-Protocol-v1) | Protobuf messages, typed detail promotion | `otak-proto` | **yes**: official TAK Server 5.9 `.proto` files |
 | [Framing](Standard-Framing) | Mesh header, v0 and v1 stream framing, size limits | `otak-proto::frame` | not yet |
 | [Stream Negotiation & Keepalive](Standard-Stream-Negotiation) | `t-x-takp-*`, `t-x-c-t` | `otak-proto::negotiate` | not yet |
-| [Ports & Marti API](Standard-Ports-and-Marti-API) | Port map, REST endpoints | `otak-marti`, `otak-server` | not yet |
-| [Certificate Enrollment](Standard-Certificate-Enrollment) | `tls/config`, `signClient/v2` | `otak-pki`, `otak-server` | not yet |
-| [Data Packages](Standard-Data-Packages) | Zip layout, manifest, `.pref`, QR URI | `otak-datapkg` | not yet |
+| [Ports & Marti API](Standard-Ports-and-Marti-API) | Port map, REST endpoints | `otak-marti`, `otak-server` | **partly**: TAK Server 5.9 classes |
+| [Certificate Enrollment](Standard-Certificate-Enrollment) | `tls/config`, `signClient/v2` | `otak-pki`, `otak-server` | **partly**: TAK Server 5.9 classes |
+| [Data Packages](Standard-Data-Packages) | Zip layout, manifest, `.pref`, QR URI | `otak-datapkg` | **partly**: iTAK `.pref` and upload servlet |
 
 External references: [TAK Product Center](https://github.com/TAK-Product-Center) (official ATAK-CIV and TAK Server source), MITRE CoT (2005), MIL-STD-2525, ATAK-CIV `protocol.txt`, RFC 3339, RFC 2986 (PKCS#10), RFC 7292 (PKCS#12).
 

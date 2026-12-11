@@ -1,6 +1,6 @@
 # ADR-0005: The browser client uses a session plus a WebSocket, not mTLS
 
-*Status:* Accepted · *Date:* 2026-12-11
+*Status:* **Superseded** by [ADR-0012](ADR-0012-TAK-Compatible-Web-Auth-and-Stream) · *Date:* 2026-12-11
 
 ## Context
 Browsers cannot open raw TCP, and they cannot present a client certificate generated at run time.

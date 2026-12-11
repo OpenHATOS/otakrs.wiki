@@ -13,7 +13,7 @@ Small changes go straight to a PR.
 
 | RFC | Title | Status |
 |---|---|---|
-| [0001](RFC-0001-Web-Client-API) | Web client API (login, enrollment, WS stream) | Draft |
+| [0001](RFC-0001-Web-Client-API) | Web client API (login, enrollment, WS stream) | **Accepted** (revised). See ADR-0012. |
 
 ## Template
 ```

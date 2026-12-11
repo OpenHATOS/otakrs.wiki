@@ -13,6 +13,7 @@ Compatibility targets:
 | [Standards](Standards) | The wire formats and APIs that otakrs must match exactly (normative) |
 | [Architecture Spec](Spec-Architecture) | Crates, apps, packaging and the interop strategy |
 | [ADRs](Architecture-Decision-Records) | Decisions we have made, with context and consequences |
+| [Web Services](Web-Services) | OpenAPI and AsyncAPI specs for the server's REST, auth and streaming interfaces |
 | [RFCs](RFC-Process) | Designs that are still open for discussion |
 | [Roadmap](Roadmap) | Milestones M0–M8 and their implementation plans |
 | [Guides](Development-Guide) | Development, packaging and interop testing |

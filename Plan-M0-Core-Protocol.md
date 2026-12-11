@@ -56,8 +56,8 @@
 
 **Interfaces:**
 - Produces:
-  - `pub struct Event { pub version: String /* "2.0" */, pub uid: String, pub cot_type: String, pub how: String, pub time: CotTime, pub start: CotTime, pub stale: CotTime, pub access: Option<String>, pub qos: Option<String>, pub opex: Option<String>, pub point: Point, pub detail: Detail }`
-  - `pub struct Point { pub lat: f64, pub lon: f64, pub hae: f64, pub ce: f64, pub le: f64 }`, `pub const UNKNOWN: f64 = 9_999_999.0;`, and `impl Default for Point` (0, 0, UNKNOWN×3)
+  - `pub struct Event { pub version: String /* "2.0" */, pub uid: String, pub cot_type: String, pub how: String, pub time: CotTime, pub start: CotTime, pub stale: CotTime, pub access: Option<String>, pub qos: Option<String>, pub opex: Option<String>, pub caveat: Option<String>, pub releaseable_to: Option<String>, pub point: Point, pub detail: Detail }`. The XML attribute names are `caveat` and `releaseableTo`.
+  - `pub struct Point { pub lat: f64, pub lon: f64, pub hae: f64, pub ce: f64, pub le: f64 }`, `pub const UNKNOWN: f64 = 9_999_999.0;`, `pub fn is_unknown(v: f64) -> bool` (true for `v >= 999_999.0`, because upstream protobuf comments use 6 nines and ATAK XML uses 7), and `impl Default for Point` (0, 0, UNKNOWN×3). Values are stored as received and never normalised.
   - `pub struct CotTime(i64 /* unix ms */)` with `from_unix_ms(i64)`, `unix_ms() -> i64`, `now()` (non-wasm only; wasm takes the time from the caller), `parse(&str) -> Result<CotTime, CotError>`, `impl Display` (RFC 3339, 3 fractional digits, `Z`)
   - `pub struct Detail { pub elements: Vec<Element> }` and `pub struct Element { pub name: String, pub attrs: Vec<(String, String)>, pub inner_xml: String }`. Attribute values are stored **unescaped**, and `inner_xml` is stored **verbatim**.
   - `Detail::get(&self, name) -> Option<&Element>`, `Detail::contact() -> Option<Contact>`, `group() -> Option<Group>`, `status() -> Option<Status>`, `takv() -> Option<Takv>`, `track() -> Option<Track>`, `precision_location() -> Option<PrecisionLocation>`, and `Detail::upsert(Element)`. The typed structs mirror [Standard-TAK-Protocol-v1](Standard-TAK-Protocol-v1) with `Option<String>`/`Option<f64>`/`Option<u32>` fields. The group element name is `__group`.
@@ -114,7 +114,7 @@
 - Test: `crates/otak-cot/tests/roundtrip.rs`
 
 **Interfaces:**
-- Produces: `Event::to_xml(&self) -> String`. The output has no XML declaration. Attribute order is `version uid type time start stale how [access qos opex]`, then point `lat lon hae ce le`. Floats use Rust's shortest round-trip `Display`, so `9999999.0` prints as `9999999`. An element with an empty `inner_xml` is written self-closing. Attribute values are escaped (`& < > "`).
+- Produces: `Event::to_xml(&self) -> String`. The output has no XML declaration. Attribute order is `version uid type time start stale how [access qos opex caveat releaseableTo]`, then point `lat lon hae ce le`. Floats use Rust's shortest round-trip `Display`, so `9999999.0` prints as `9999999`. An element with an empty `inner_xml` is written self-closing. Attribute values are escaped (`& < > "`).
 - Produces: `pub fn arb_event() -> impl Strategy<Value = Event>` behind feature `proptest` (`otak-cot/proptest`), for reuse by `otak-proto`.
 
 - [ ] **Step 1: Failing tests**
@@ -149,7 +149,7 @@ proptest! { #[test] fn roundtrip_arbitrary(e in arb_event()) { prop_assert_eq!(E
 ### Task 6: `otak-proto` protobuf types and Event ↔ TakMessage
 
 **Files:**
-- Create: `crates/otak-proto/proto/{takmessage,takcontrol,cotevent,detail,contact,group,precisionlocation,status,takv,track}.proto` (package `atakmap.commoncommo.protobuf.v1`, fields exactly as in [Standard-TAK-Protocol-v1](Standard-TAK-Protocol-v1), written by us, MIT header)
+- Create: `crates/otak-proto/proto/{takmessage,takcontrol,cotevent,detail,contact,group,precisionlocation,status,takv,track}.proto` (package `atakmap.commoncommo.protobuf.v1`, fields exactly as in [Standard-TAK-Protocol-v1](Standard-TAK-Protocol-v1), written by us, MIT header). This includes `TakMessage.submissionTime=3`/`creationTime=4` and `CotEvent.caveat=16`/`releaseableTo=17`. `TakControl` has **no** `contactUid`. These were verified against TAK Server 5.9.
 - Create: `crates/otak-proto/build.rs`, `crates/otak-proto/src/{lib.rs,pb.rs,convert.rs,error.rs}`
 - Test: `crates/otak-proto/tests/convert.rs`, `testdata/proto/*.bin` + `*.xml` pairs
 
@@ -169,6 +169,8 @@ proptest! { #[test] fn roundtrip_arbitrary(e in arb_event()) { prop_assert_eq!(E
 #[test] fn bad_number_stays_xml() { /* <status battery="abc"/> → status None, in xml_detail */ }
 #[test] fn group_with_children_stays_xml() { /* <__group name="Cyan"><x/></__group> */ }
 #[test] fn duplicate_contact_second_in_xml() { /* two <contact> → first typed, second in xml_detail */ }
+#[test] fn receiver_prefers_xml_detail() { /* decode a TakMessage with typed contact{callsign:"A"} AND xml_detail "<contact callsign=\"B\"/>" → event has exactly one <contact>, callsign "B" (upstream detail.proto rule) */ }
+#[test] fn caveat_releaseable_roundtrip() { /* <event caveat="FOUO" releaseableTo="USA"> → proto fields 16/17 → back to identical attrs */ }
 #[test] fn times_are_ms() { let ev = to_tak_message(&load_xml("atak_sa.xml")).cot_event.unwrap(); assert_eq!(ev.send_time, 1_797_008_400_000); assert_eq!(ev.stale_time, 1_797_008_700_000); }
 #[test] fn golden_bytes_decode() { for (bin, xml) in GOLDEN { assert_eq!(decode_event(bin).unwrap(), load_xml(xml)); } }
 proptest! { #[test] fn proto_roundtrip(e in arb_event()) { prop_assert_eq!(decode_event(&encode_event(&e)).unwrap().semantic(), e.semantic()); } }
