@@ -14,6 +14,8 @@ Each milestone gets its own implementation plan. M0 scaffolding is in place. Pro
 | M7 | Helm (OCI at GHCR), multi-arch images, signed apt and dnf repos, release automation | The release workflow publishes each supported format with smoke-test evidence, checksums, SBOMs and provenance | not written yet |
 | M8 | Mission API and sync, LDAP groups, OIDC browser login and groups, PostgreSQL, Federation v1, then v2 (gRPC) | ATAK mission sync works; federates with the official TAK Server | not written yet |
 
+See the [research backlog and spike plan](Research-Backlog-and-Spike-Plan) for open decisions, source links and milestone tracking.
+
 ## Packaging matrix (target state)
 | | binstall | deb | rpm | Flatpak | AppImage | OCI | Helm | Compose | npm |
 |---|---|---|---|---|---|---|---|---|---|

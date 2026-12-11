@@ -1,6 +1,7 @@
 **[Home](Home)**
 
 **Research**
+- [Research backlog and spike plan](Research-Backlog-and-Spike-Plan)
 - [TAK Ecosystem](Research-TAK-Ecosystem)
 - [tak.gov Artifacts](Research-TAK-gov-Artifacts)
 - [TAK Server 5.9 Endpoints](Reference-TAK-Server-5.9-Endpoints)
