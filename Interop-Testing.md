@@ -1,5 +1,7 @@
 # Interop Testing
 
+Use the [Characterization Testing plan](Characterization-Testing) to turn observed peer behavior into offline replay cases and milestone evidence.
+
 ## Evidence
 
 Record the product and version, scenario, method, fixture or run link, and outcome for each compatibility claim. Use the following evidence labels.

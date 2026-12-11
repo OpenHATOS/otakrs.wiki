@@ -38,6 +38,10 @@
 
 ---
 
+### First protocol slice: capture and replay upstream behavior
+
+Follow the [Characterization Testing baseline](Characterization-Testing#m0-baseline) before freezing the first codec and negotiation APIs. Capture the reference scenarios first, then add the replay tests with the implementation slices in Tasks 2–8.
+
 ### Task 2: `otak-cot` model and time handling
 
 **Files:**
@@ -245,5 +249,5 @@ proptest! { #[test] fn proto_roundtrip(e in arb_event()) { prop_assert_eq!(decod
 - [ ] **Step 1:** Write four cargo-fuzz targets. Each feeds arbitrary bytes to `Event::from_xml`, `mesh_decode` or `StreamDecoder::push`+`next` (both versions). Check for panics and unbounded buffering. Exercise arbitrary chunk boundaries and include the regression corpus.
 - [ ] **Step 2:** Run each target with `cargo +nightly fuzz run <target> -- -max_total_time=60`. Expected: no crashes. Convert every crash into a regression test in the owning crate, then fix it.
 - [ ] **Step 3:** In `testdata/README.md`, write down where each fixture came from, and link to the capture steps on the wiki page [Interop-Testing](Interop-Testing).
-- [ ] **Step 4:** Remove the scaffold’s nextest empty-suite allowance. Run `just ci` and record the results along with the bounded fuzz smoke runs, fixture provenance, named product versions and any remaining capture gaps.
+- [ ] **Step 4:** Remove the scaffold’s nextest empty-suite allowance. Run `just ci` and record the results along with the bounded fuzz smoke runs, fixture provenance, named product versions and any remaining capture gaps. Link the characterization cases and live results supporting each compatibility claim.
 - [ ] **Step 5:** Run Bessemer at Level 1, resolve applicable findings and set its gate to fail on errors. Commit the fuzz targets and update the roadmap with M0 evidence.

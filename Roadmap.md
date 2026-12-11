@@ -4,7 +4,7 @@ Each milestone gets its own implementation plan. M0 scaffolding is in place. Pro
 
 | M | Deliverable | Exit criteria | Plan |
 |---|---|---|---|
-| **M0** | Workspace, `otak-cot`, `otak-proto` | `just ci` passes with real tests; golden vectors, bounded fuzz smoke runs, and Bessemer Level 1 pass | [Plan-M0-Core-Protocol](Plan-M0-Core-Protocol) |
+| **M0** | Workspace, `otak-cot`, `otak-proto` | `just ci` passes with real tests; [characterization replay](Characterization-Testing), bounded fuzz smoke runs, and Bessemer Level 1 pass | [Plan-M0-Core-Protocol](Plan-M0-Core-Protocol) |
 | M1 | `otak-net` + CLI `send` / `listen` / `mesh`; dist + binstall and release ownership | CLI exchanges CoT with GoATAK over TCP and TLS, and with ATAK over mesh. A release installs through binstall. | not written yet |
 | M2 | `otak-pki`, `otak-marti` client, `otak-datapkg`; CLI `enroll` | CLI enrolls with the official TAK Server and streams on 8089 | not written yet |
 | M3 | `otak-server` MVP; container, Compose, deb, rpm + systemd | ATAK enrolls with native credentials, exchanges SA with the CLI, and round-trips a data package. Record iTAK and WinTAK results separately. | not written yet |

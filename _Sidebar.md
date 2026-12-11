@@ -36,3 +36,4 @@
 - [Development](Development-Guide)
 - [Packaging](Packaging-Guide)
 - [Interop Testing](Interop-Testing)
+- [Characterization Testing](Characterization-Testing)
