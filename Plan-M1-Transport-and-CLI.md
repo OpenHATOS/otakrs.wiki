@@ -23,6 +23,10 @@
 
 `otak chat` sends broadcast or direct messages and can print relayed chat. `otak-map` selects a live marker, shows its details, receives chat with unread counts and sends to the selected unit or `All`. Verified both directions through TAK Server 5.9 (see [Interop Testing](Interop-Testing)).
 
+### Contacts and groups
+
+The map lists live contacts by `__group` name, marks duplicate callsigns with a UID suffix, shows per-contact unread direct messages and opens a conversation on selection. WinTAK parity for group semantics remains unverified.
+
 ## Review Focus
 1. **Version switch safety:** never send v1 bytes before the `takp-r` frame is written; keep unread bytes across the switch (already covered in `otak-proto` tests).
 2. **Partial reads and writes:** writes are flushed before the decoder advances; reads may return fewer bytes than one frame.

@@ -41,6 +41,10 @@ Keep public fixtures in `testdata/cot/`, `testdata/proto/` and `testdata/marti/`
 
 Synthetic keystrokes could not be injected into the Iced window in the headless Weston session because no window manager assigns X keyboard focus; the send path was exercised through `send_event` with the same builder and TAK configuration.
 
+## M5 contacts and groups (2026-12-12)
+
+`otak-map` parsed `__group` names from three synthetic SA events: two `ALPHA-1` units in `Blue` and `Cyan`, and `BRAVO-2` in `Cyan`. The contacts panel listed the groups, showed UID suffixes for the duplicate callsigns, and selecting `BRAVO-2` opened its chat panel and highlighted its marker. Membership changes follow the live prune. Direct-message unread per UID is unit tested; TAK Server does not route a direct `GeoChat` to a UID without a connected client, so this was not exercised end to end. WinTAK group behavior is not verified.
+
 ## M1 CLI result against TAK Server 5.9 (2026-12-12)
 
 `otak send` over 8089 with the synthetic certificate completed the v1 handshake and the server stored the v1 event with typed detail intact.
