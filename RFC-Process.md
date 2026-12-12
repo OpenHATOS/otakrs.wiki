@@ -14,6 +14,7 @@ Small changes go straight to a PR.
 | RFC | Title | Status |
 |---|---|---|
 | [0001](RFC-0001-Web-Client-API) | Web client API (login, enrollment, WS stream) | **Accepted** (revised). See ADR-0012. |
+| [0002](RFC-0002-Lossless-Detail-Promotion) | Lossless promotion of CoT detail elements | Draft · [#5](https://github.com/OpenHATOS/otakrs/issues/5) |
 
 ## Template
 ```
