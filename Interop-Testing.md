@@ -35,6 +35,12 @@ Keep public fixtures in `testdata/cot/`, `testdata/proto/` and `testdata/marti/`
 
 `otak-map` connected to 8089 with the synthetic client certificate, negotiated v1, sent a self marker and displayed relayed units. Two synthetic positions showed as blue markers with `ALPHA-1` and `BRAVO-2` in the header. A third unit with a 12 s stale time disappeared after expiry while the others remained. An iced damage-grouping abort ([#174](https://github.com/OpenHATOS/otakrs/issues/174)) was fixed by a vendored `iced_graphics` patch using `f32::total_cmp`.
 
+## M5 GeoChat against TAK Server 5.9 (2026-12-12)
+
+`otak chat` sent a `GeoChat` event (`b-t-f`) through 8089; `otak-map` showed it in the chat panel with an unread badge, and a direct message addressed to the GUI UID was accepted while an unrelated room was ignored. A second client (`otak chat --watch`, callsign `WATCHER`) received the GUI-sent `gui send test` relayed by the server, confirming both directions. Duplicate suppression and room filtering are covered by unit tests.
+
+Synthetic keystrokes could not be injected into the Iced window in the headless Weston session because no window manager assigns X keyboard focus; the send path was exercised through `send_event` with the same builder and TAK configuration.
+
 ## M1 CLI result against TAK Server 5.9 (2026-12-12)
 
 `otak send` over 8089 with the synthetic certificate completed the v1 handshake and the server stored the v1 event with typed detail intact.

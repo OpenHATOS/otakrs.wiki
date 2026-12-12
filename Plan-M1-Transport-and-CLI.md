@@ -19,6 +19,10 @@
 
 `otak-map` now consumes the same stream: mutual TLS, v1 handshake, self marker, per-UID updates, callsigns in the header and stale pruning. Verified against TAK Server 5.9 on Xwayland with synthetic units (see [Interop Testing](Interop-Testing)). Blocked and fixed renderer: issue #174.
 
+### GeoChat
+
+`otak chat` sends broadcast or direct messages and can print relayed chat. `otak-map` selects a live marker, shows its details, receives chat with unread counts and sends to the selected unit or `All`. Verified both directions through TAK Server 5.9 (see [Interop Testing](Interop-Testing)).
+
 ## Review Focus
 1. **Version switch safety:** never send v1 bytes before the `takp-r` frame is written; keep unread bytes across the switch (already covered in `otak-proto` tests).
 2. **Partial reads and writes:** writes are flushed before the decoder advances; reads may return fewer bytes than one frame.
