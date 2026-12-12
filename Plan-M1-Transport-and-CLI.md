@@ -15,6 +15,10 @@
 - No system certificate stores are modified. Test certificates come from the synthetic lab only.
 - Lockfiles are committed; `just ci` and the new CLI checks run from the same recipes.
 
+### Live GUI overlay
+
+`otak-map` now consumes the same stream: mutual TLS, v1 handshake, self marker, per-UID updates, callsigns in the header and stale pruning. Verified against TAK Server 5.9 on Xwayland with synthetic units (see [Interop Testing](Interop-Testing)). Blocked and fixed renderer: issue #174.
+
 ## Review Focus
 1. **Version switch safety:** never send v1 bytes before the `takp-r` frame is written; keep unread bytes across the switch (already covered in `otak-proto` tests).
 2. **Partial reads and writes:** writes are flushed before the decoder advances; reads may return fewer bytes than one frame.

@@ -31,6 +31,10 @@ Keep public fixtures in `testdata/cot/`, `testdata/proto/` and `testdata/marti/`
 | M6 | WebTAK and otak-wasm | Record each client and server combination. Verify login and live CoT. Test QR onboarding and connection packages against otak-server. |
 | M8 | ATAK-CIV and official TAK Server | Record mission sync and federation results separately. |
 
+## M5 Iced live units against TAK Server 5.9 (2026-12-12)
+
+`otak-map` connected to 8089 with the synthetic client certificate, negotiated v1, sent a self marker and displayed relayed units. Two synthetic positions showed as blue markers with `ALPHA-1` and `BRAVO-2` in the header. A third unit with a 12 s stale time disappeared after expiry while the others remained. An iced damage-grouping abort ([#174](https://github.com/OpenHATOS/otakrs/issues/174)) was fixed by a vendored `iced_graphics` patch using `f32::total_cmp`.
+
 ## M1 CLI result against TAK Server 5.9 (2026-12-12)
 
 `otak send` over 8089 with the synthetic certificate completed the v1 handshake and the server stored the v1 event with typed detail intact.
