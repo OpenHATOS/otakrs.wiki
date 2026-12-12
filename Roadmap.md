@@ -24,6 +24,12 @@ Compare WinTAK-CIV 5.9.0.139 and the Iced GUI against both TAK Server 5.9 RELEAS
 
 See the [research backlog and spike plan](Research-Backlog-and-Spike-Plan) for open decisions, source links and milestone tracking. Work is tracked on the [OTAKrs project](https://github.com/orgs/OpenHATOS/projects/3): each tracker links its workstreams and exit criteria. Ordering uses GitHub blocked-by links.
 
+## M0 evidence (2026-12-12)
+
+`otak-cot` parses and re-serializes CoT XML losslessly, including plugin detail, CDATA and sparse fields, and converts to TAK Protocol v1 under [RFC-0002](RFC-0002-Lossless-Detail-Promotion). `otak-proto` generates its own messages, frames mesh and stream v0/v1 with bounded buffering, and runs a sans-IO version negotiation. `just ci` passes 49 Rust tests, the Wasm check and the contracts check; Bessemer Level 1 now gates CI on error findings.
+
+Gaps: fixtures in `testdata/` are synthetic, not product captures. ATAK-CIV runtime access is still blocked (#3 notes), so the [characterization baseline](Characterization-Testing#m0-baseline) lacks live ATAK and TAK Server transcripts. Bounded fuzz smoke runs (60 s per target) found one parser defect: names that parse but cannot be written back. It is fixed and pinned by a regression. Results are recorded with the M0 sign-off in [#37](https://github.com/OpenHATOS/otakrs/issues/37).
+
 ## Packaging matrix (target state)
 | | binstall | deb | rpm | Flatpak | AppImage | OCI | Helm | Compose | npm |
 |---|---|---|---|---|---|---|---|---|---|

@@ -1,6 +1,6 @@
 # Plan: M0 Core Protocol
 
-*Status:* Workspace scaffold complete. Protocol implementation pending · *Date:* 2026-12-11 · Milestone: [Roadmap](Roadmap)
+*Status:* Codecs, framing and negotiation implemented · *Date:* 2026-12-12 · Milestone: [Roadmap](Roadmap)
 
 **Goal:** Implement two Wasm-compatible, sans-IO protocol libraries. Verify the supported CoT and TAK Protocol v1 cases against the golden vectors and evidence recorded in [Interop Testing](Interop-Testing).
 
@@ -58,7 +58,7 @@ Follow the [Characterization Testing baseline](Characterization-Testing#m0-basel
   - `Event::builder(uid, cot_type) -> EventBuilder`, with `.point(..)`, `.how(..)`, `.stale_after(ms)`, `.time(CotTime)` and `.build()`. Defaults: how `"m-g"`, stale = time + 5 min.
   - `pub enum CotError { Xml(String), MissingAttr(&'static str), BadNumber{attr:&'static str,value:String}, BadTime(String), TooLarge }`
 
-- [ ] **Step 1: Failing tests**
+- [x] **Step 1: Failing tests**
 ```rust
 #[test] fn time_parses_ms_z() { assert_eq!(CotTime::parse("2026-12-11T17:00:00.000Z").unwrap().unix_ms(), 1_797_008_400_000); }
 #[test] fn time_parses_no_fraction() { assert_eq!(CotTime::parse("2026-12-11T17:00:00Z").unwrap().unix_ms(), 1_797_008_400_000); }
@@ -68,10 +68,10 @@ Follow the [Characterization Testing baseline](Characterization-Testing#m0-basel
 #[test] fn contact_accessor() { /* Detail with Element{name:"contact",attrs:[("callsign","ALPHA-1"),("endpoint","*:-1:stcp")]} → contact().callsign == Some("ALPHA-1") */ }
 ```
   Check the epoch constant with `date -ud 2026-12-11T17:00:00Z +%s` (and append `000`).
-- [ ] **Step 2:** Run `cargo test -p otak-cot`. Expected: FAIL (does not compile).
-- [ ] **Step 3:** Implement. Use `time::OffsetDateTime` with `Rfc3339` for parsing and a manual format for output.
-- [ ] **Step 4:** Run `cargo test -p otak-cot`. Expected: PASS.
-- [ ] **Step 5:** Commit `feat(cot): event model, detail elements, CoT time`.
+- [x] **Step 2:** Run `cargo test -p otak-cot`. Expected: FAIL (does not compile).
+- [x] **Step 3:** Implement. Use `time::OffsetDateTime` with `Rfc3339` for parsing and a manual format for output.
+- [x] **Step 4:** Run `cargo test -p otak-cot`. Expected: PASS.
+- [x] **Step 5:** Commit `feat(cot): event model, detail elements, CoT time`.
 
 ---
 
@@ -85,7 +85,7 @@ Follow the [Characterization Testing baseline](Characterization-Testing#m0-basel
 - Consumes: Task 2 types.
 - Produces: `pub fn Event::from_xml(input: &str) -> Result<Event, CotError>` and `impl FromStr for Event`. The parser accepts a leading BOM, an XML declaration and leading or trailing whitespace. `<point>` is required. Missing `ce`, `le` or `hae` default to `UNKNOWN`. A missing or empty `<detail>` gives an empty `Detail`. Inputs longer than `MAX_EVENT_LEN = 8 * 1024 * 1024` give `CotError::TooLarge`.
 
-- [ ] **Step 1: Failing tests**, using fixtures `testdata/cot/atak_sa.xml` (the example on [Standard-CoT-XML](Standard-CoT-XML)), `sparse.xml` (no ce/le/hae, no millis, `<detail/>`), `plugin_detail.xml` (nested unknown elements, an `&amp;` attribute, a CDATA `<remarks>` that contains `</event>`) and `geochat.xml` (`b-t-f` with `__chat`, `link` and `remarks`):
+- [x] **Step 1: Failing tests**, using fixtures `testdata/cot/atak_sa.xml` (the example on [Standard-CoT-XML](Standard-CoT-XML)), `sparse.xml` (no ce/le/hae, no millis, `<detail/>`), `plugin_detail.xml` (nested unknown elements, an `&amp;` attribute, a CDATA `<remarks>` that contains `</event>`) and `geochat.xml` (`b-t-f` with `__chat`, `link` and `remarks`):
 ```rust
 #[test] fn parses_atak_sa() { let e = load("atak_sa.xml"); assert_eq!(e.uid, "ANDROID-35482910482910"); assert_eq!(e.cot_type, "a-f-G-U-C"); assert_eq!(e.point.lat, 32.840695); assert_eq!(e.detail.contact().unwrap().callsign.as_deref(), Some("ALPHA-1")); assert_eq!(e.detail.group().unwrap().name.as_deref(), Some("Cyan")); assert_eq!(e.detail.status().unwrap().battery, Some(88)); }
 #[test] fn parses_sparse() { let e = load("sparse.xml"); assert_eq!(e.point.ce, UNKNOWN); assert!(e.detail.elements.is_empty()); }
@@ -94,10 +94,10 @@ Follow the [Characterization Testing baseline](Characterization-Testing#m0-basel
 #[test] fn rejects_missing_point() { assert!(matches!(Event::from_xml(NO_POINT), Err(CotError::MissingAttr("point")))); }
 #[test] fn rejects_oversize() { assert!(matches!(Event::from_xml(&"x".repeat(MAX_EVENT_LEN + 1)), Err(CotError::TooLarge))); }
 ```
-- [ ] **Step 2:** Run `cargo test -p otak-cot --test parse`. Expected: FAIL.
-- [ ] **Step 3:** Implement with `quick_xml::Reader`. For each direct child of `<detail>`, record its attributes and take its inner XML as the exact byte slice between the start and end tags (use `Reader::read_to_end` span positions). Do not rebuild the inner XML from events.
-- [ ] **Step 4:** Run the tests. Expected: PASS.
-- [ ] **Step 5:** Commit `feat(cot): lossless CoT XML parser`.
+- [x] **Step 2:** Run `cargo test -p otak-cot --test parse`. Expected: FAIL.
+- [x] **Step 3:** Implement with `quick_xml::Reader`. For each direct child of `<detail>`, record its attributes and take its inner XML as the exact byte slice between the start and end tags (use `Reader::read_to_end` span positions). Do not rebuild the inner XML from events.
+- [x] **Step 4:** Run the tests. Expected: PASS.
+- [x] **Step 5:** Commit `feat(cot): lossless CoT XML parser`.
 
 ---
 
@@ -111,17 +111,17 @@ Follow the [Characterization Testing baseline](Characterization-Testing#m0-basel
 - Produces: `Event::to_xml(&self) -> String`. The output has no XML declaration. Attribute order is `version uid type time start stale how [access qos opex caveat releaseableTo]`, then point `lat lon hae ce le`. Floats use Rust's shortest round-trip `Display`, so `9999999.0` prints as `9999999`. An element with an empty `inner_xml` is written self-closing. Attribute values are escaped (`& < > "`).
 - Produces: `pub fn arb_event() -> impl Strategy<Value = Event>` behind feature `proptest` (`otak-cot/proptest`), for reuse by `otak-proto`.
 
-- [ ] **Step 1: Failing tests**
+- [x] **Step 1: Failing tests**
 ```rust
 #[test] fn roundtrip_fixtures() { for f in ALL_FIXTURES { let e = load(f); assert_eq!(Event::from_xml(&e.to_xml()).unwrap(), e, "{f}"); } }
 #[test] fn sentinel_format() { assert!(Event::builder("u","a-f-G").build().to_xml().contains(r#"hae="9999999""#)); }
 proptest! { #[test] fn roundtrip_arbitrary(e in arb_event()) { prop_assert_eq!(Event::from_xml(&e.to_xml()).unwrap(), e); } }
 ```
   `arb_event` generates lat in [-90, 90], lon in [-180, 180], unicode callsigns, attribute values with `&<>"'`, and 0–4 unknown elements whose `inner_xml` is either empty or a well-formed `<x a="1"/>` fragment.
-- [ ] **Step 2:** Run `cargo test -p otak-cot --features proptest`. Expected: FAIL.
-- [ ] **Step 3:** Implement with `quick_xml::Writer`. Write `inner_xml` raw.
-- [ ] **Step 4:** Run the tests. Expected: PASS (proptest 256 cases).
-- [ ] **Step 5:** Commit `feat(cot): XML writer with round-trip property tests`.
+- [x] **Step 2:** Run `cargo test -p otak-cot --features proptest`. Expected: FAIL.
+- [x] **Step 3:** Implement with `quick_xml::Writer`. Write `inner_xml` raw.
+- [x] **Step 4:** Run the tests. Expected: PASS (proptest 256 cases).
+- [x] **Step 5:** Commit `feat(cot): XML writer with round-trip property tests`.
 
 ---
 
@@ -134,9 +134,9 @@ proptest! { #[test] fn roundtrip_arbitrary(e in arb_event()) { prop_assert_eq!(E
 **Interfaces:**
 - Produces: `pub struct CotType<'a>(&'a str)` with `atom() -> bool` (`a-`), `affiliation() -> Option<Affiliation>` (`p f n u a s h j k o x`), `dimension() -> Option<Dimension>` (`P A G S U X F`), `function() -> &str` (the rest after dimension), and `is_ping()` (`t-x-c-t`). `pub enum Affiliation { Pending, Unknown, AssumedFriend, Friend, Neutral, Suspect, Hostile, Joker, Faker, None, Other }` and `pub enum Dimension { Space, Air, Ground, Surface, Subsurface, Other, Sof }`.
 
-- [ ] **Step 1: Failing tests:** `CotType("a-f-G-U-C").affiliation() == Some(Friend)`, `.dimension() == Some(Ground)`, `.function() == "U-C"`; `CotType("a-h-A").affiliation() == Some(Hostile)`; `CotType("b-t-f").atom() == false`; `CotType("t-x-c-t").is_ping()`.
-- [ ] **Step 2:** Run the tests. Expected: FAIL. **Step 3:** Implement. **Step 4:** Run the tests. Expected: PASS.
-- [ ] **Step 5:** Commit `feat(cot): MIL-STD-2525 type taxonomy helpers`.
+- [x] **Step 1: Failing tests:** `CotType("a-f-G-U-C").affiliation() == Some(Friend)`, `.dimension() == Some(Ground)`, `.function() == "U-C"`; `CotType("a-h-A").affiliation() == Some(Hostile)`; `CotType("b-t-f").atom() == false`; `CotType("t-x-c-t").is_ping()`.
+- [x] **Step 2:** Run the tests. Expected: FAIL. **Step 3:** Implement. **Step 4:** Run the tests. Expected: PASS.
+- [x] **Step 5:** Commit `feat(cot): MIL-STD-2525 type taxonomy helpers`.
 
 ---
 
@@ -157,7 +157,7 @@ proptest! { #[test] fn roundtrip_arbitrary(e in arb_event()) { prop_assert_eq!(E
   [RFC-0002](RFC-0002-Lossless-Detail-Promotion) requires lossless reconstruction including attribute presence. The accepted sender policy keeps all occurrences of a repeated name in `xmlDetail` in source order. It avoids a mixed typed/XML representation that triggers the receiver’s XML precedence rule. Record the resulting rule in [Standard-TAK-Protocol-v1](Standard-TAK-Protocol-v1) and freeze it with a golden vector. When converting back, typed fields are emitted first (in the field order of [Standard-TAK-Protocol-v1](Standard-TAK-Protocol-v1)), then the `xmlDetail` elements. An empty string field in a typed message means that the attribute is absent.
 - Time conversion is fallible in both directions. Reject negative signed milliseconds on v1 encode. Reject unsigned values beyond the model’s signed range on decode, and reject values outside the supported RFC 3339 output range before constructing a CoT event. Test epoch, pre-epoch XML, normal timestamps and both out-of-range cases. Propagate conversion errors from the v1 mesh, stream and optional codec encoders.
 
-- [ ] **Step 1: Failing tests**
+- [x] **Step 1: Failing tests**
 ```rust
 #[test] fn sa_promotes_typed() { let m = to_tak_message(&load_xml("atak_sa.xml")).unwrap(); let d = m.cot_event.unwrap().detail.unwrap(); assert_eq!(d.contact.unwrap().callsign, "ALPHA-1"); assert_eq!(d.status.unwrap().battery, 88); assert!(d.xml_detail.is_empty()); }
 #[test] fn extra_attr_stays_xml() { /* <contact callsign="A" phone="555"/> → d.contact.is_none() && d.xml_detail.contains("phone=\"555\"") */ }
@@ -171,10 +171,10 @@ proptest! { #[test] fn roundtrip_arbitrary(e in arb_event()) { prop_assert_eq!(E
 proptest! { #[test] fn proto_roundtrip(e in arb_event()) { prop_assert_eq!(decode_event(&encode_event(&e).unwrap()).unwrap().semantic(), e.semantic()); } }
 ```
   `Event::semantic()` (add it to `otak-cot` in this task) returns a copy whose detail elements are sorted with the typed elements first, in the order above. Scope the property to representable timestamps and detail values. Assert the order of the XML fallback and the documented precedence rule separately. Protobuf conversion may normalize the placement and representation of promoted detail elements. Golden `.bin` files: create them once from a real ATAK-CIV mesh capture (`tcpdump -i any udp port 6969 -w`, strip the 3-byte header). Until a capture exists, use bytes produced by the Python `takproto` package as the reference, and say so in `testdata/proto/README.md`.
-- [ ] **Step 2:** Run `cargo test -p otak-proto`. Expected: FAIL.
-- [ ] **Step 3:** In `build.rs`, call `protox::compile(["proto/takmessage.proto"], ["proto"])`, then pass the result to `prost_build::Config::new().compile_fds(..)`. Implement `convert.rs` following the rule above.
-- [ ] **Step 4:** Run the tests. Expected: PASS. Also run the wasm check from Task 1. Expected: PASS.
-- [ ] **Step 5:** Commit `feat(proto): TAK Protocol v1 messages and lossless CoT conversion`.
+- [x] **Step 2:** Run `cargo test -p otak-proto`. Expected: FAIL.
+- [x] **Step 3:** In `build.rs`, call `protox::compile(["proto/takmessage.proto"], ["proto"])`, then pass the result to `prost_build::Config::new().compile_fds(..)`. Implement `convert.rs` following the rule above.
+- [x] **Step 4:** Run the tests. Expected: PASS. Also run the wasm check from Task 1. Expected: PASS.
+- [x] **Step 5:** Commit `feat(proto): TAK Protocol v1 messages and lossless CoT conversion`.
 
 ---
 
@@ -195,7 +195,7 @@ proptest! { #[test] fn proto_roundtrip(e in arb_event()) { prop_assert_eq!(decod
   - Feature `codec`: `pub struct TakCodec(StreamDecoder)` implementing `tokio_util::codec::{Decoder<Item=Payload>, Encoder<&Event>}`, plus `TakCodec::set_version`.
 - v0 splitter algorithm: scan for `</event>` while tracking whether the scan is inside `<![CDATA[ … ]]>` or `<!-- … -->`. Skip any BOM, whitespace or `<?xml …?>` before `<event`. If the buffer reaches `MAX_FRAME_LEN` without a close tag, return `TooLarge` and clear the buffer.
 
-- [ ] **Step 1: Failing tests**
+- [x] **Step 1: Failing tests**
 ```rust
 #[test] fn mesh_v1_roundtrip() { let b = mesh_encode(&sa(), V1).unwrap(); assert_eq!(&b[..3], &[0xBF,0x01,0xBF]); assert_eq!(mesh_decode(&b).unwrap().into_event(), sa().semantic()); }
 #[test] fn mesh_bare_xml() { assert!(matches!(mesh_decode(SA_XML.as_bytes()).unwrap(), Payload::Xml(_))); }
@@ -207,11 +207,11 @@ proptest! { #[test] fn proto_roundtrip(e in arb_event()) { prop_assert_eq!(decod
 #[test] fn v0_unterminated_too_large() { /* push "<event " + MAX_FRAME_LEN bytes → Err(TooLarge) */ }
 #[test] fn switch_version_mid_buffer() { /* v0 takp-r event followed immediately by a v1 frame in ONE push; next() → Xml, set_version(V1), next() → Proto */ }
 ```
-- [ ] **Boundary tests:** Exercise arbitrary chunk partitions and multiple coalesced frames, exact-limit and one-over-limit frames, and bounded retained bytes for oversized input. Specify how callers drain frames and resubmit unused input before freezing the public decoder API. Verify a v0-to-v1 switch with unread bytes retained.
-- [ ] **Step 2:** Run `cargo test -p otak-proto --test frame`. Expected: FAIL.
-- [ ] **Step 3:** Implement. Use `prost::encoding::decode_varint` on a `&[u8]` peek. Treat an incomplete varint as "need more bytes", but a varint longer than 10 bytes as `BadVarint`.
-- [ ] **Step 4:** Run `cargo test -p otak-proto --all-features`. Expected: PASS.
-- [ ] **Step 5:** Commit `feat(proto): mesh and stream framing with bounded buffering`.
+- [x] **Boundary tests:** Exercise arbitrary chunk partitions and multiple coalesced frames, exact-limit and one-over-limit frames, and bounded retained bytes for oversized input. Specify how callers drain frames and resubmit unused input before freezing the public decoder API. Verify a v0-to-v1 switch with unread bytes retained.
+- [x] **Step 2:** Run `cargo test -p otak-proto --test frame`. Expected: FAIL.
+- [x] **Step 3:** Implement. Use `prost::encoding::decode_varint` on a `&[u8]` peek. Treat an incomplete varint as "need more bytes", but a varint longer than 10 bytes as `BadVarint`.
+- [x] **Step 4:** Run `cargo test -p otak-proto --all-features`. Expected: PASS.
+- [x] **Step 5:** Commit `feat(proto): mesh and stream framing with bounded buffering`.
 
 ---
 
@@ -235,19 +235,21 @@ proptest! { #[test] fn proto_roundtrip(e in arb_event()) { prop_assert_eq!(decod
   - Server: a takp-q for a supported version gives `SendThenSwitch(takp_r(true), V1)`. A takp-q for an unsupported version gives `Send(takp_r(false))`. A ping gives `Send(pong)`.
   - Neither side switches before the takp-r bytes have been written. The caller writes the response in v0 and then calls `set_version`.
 
-- [ ] **Step 1: Failing tests:** client and server negotiators connected in memory through `StreamDecoder` and `stream_encode` must end on V1 within one handshake. Also test a server that supports only `[0]`: the client stays on V0. Also test that a non-control SA event gives `Pass` on both sides. Also test that `classify(&takp_q(1, t))` gives `Some(Request(1))`. Also a fixture `testdata/cot/takp_v_takserver.xml` (exact XML from TAK Server 5.x; take it from a capture or from protocol.txt) must classify as `VersionOffer(vec![1])`.
-- [ ] **Step 2:** Run the tests. Expected: FAIL. **Step 3:** Implement. **Step 4:** Run `cargo test --workspace --all-features` and the wasm check. Expected: PASS.
-- [ ] **Step 5:** Commit `feat(proto): sans-IO TAK protocol negotiation and ping`.
+- [x] **Step 1: Failing tests:** client and server negotiators connected in memory through `StreamDecoder` and `stream_encode` must end on V1 within one handshake. Also test a server that supports only `[0]`: the client stays on V0. Also test that a non-control SA event gives `Pass` on both sides. Also test that `classify(&takp_q(1, t))` gives `Some(Request(1))`. Also a fixture `testdata/cot/takp_v_takserver.xml` (exact XML from TAK Server 5.x; take it from a capture or from protocol.txt) must classify as `VersionOffer(vec![1])`.
+- [x] **Step 2:** Run the tests. Expected: FAIL. **Step 3:** Implement. **Step 4:** Run `cargo test --workspace --all-features` and the wasm check. Expected: PASS.
+- [x] **Step 5:** Commit `feat(proto): sans-IO TAK protocol negotiation and ping`.
 
 ---
 
 ### Task 9: Fuzz targets and M0 sign-off
 
+*Evidence (2026-12-12):* `cargo fuzz` smoke runs on `x86_64-unknown-linux-gnu`: `cot_xml` 2,457,342 runs, `mesh` 3,451,188, `stream_v0` 75,041, `stream_v1` 1,481,439; 60 s each, no crash after the name-validation fix. The crash input that parsed `<contactpoint=...>` is committed as a corpus regression and a unit test. `just ci` runs 50 tests, Wasm and contracts; Bessemer Level 1 gates CI. Live ATAK/TAK Server characterization remains blocked (#3), so fixtures are synthetic.
+
 **Files:**
 - Create: `fuzz/Cargo.toml`, `fuzz/fuzz_targets/{cot_xml.rs,mesh.rs,stream_v1.rs,stream_v0.rs}`, `testdata/README.md`
 
-- [ ] **Step 1:** Write four cargo-fuzz targets. Each feeds arbitrary bytes to `Event::from_xml`, `mesh_decode` or `StreamDecoder::push`+`next` (both versions). Check for panics and unbounded buffering. Exercise arbitrary chunk boundaries and include the regression corpus.
-- [ ] **Step 2:** Run each target with `cargo +nightly fuzz run <target> -- -max_total_time=60`. Expected: no crashes. Convert every crash into a regression test in the owning crate, then fix it.
-- [ ] **Step 3:** In `testdata/README.md`, write down where each fixture came from, and link to the capture steps on the wiki page [Interop-Testing](Interop-Testing).
-- [ ] **Step 4:** Remove the scaffold’s nextest empty-suite allowance. Run `just ci` and record the results along with the bounded fuzz smoke runs, fixture provenance, named product versions and any remaining capture gaps. Link the characterization cases and live results supporting each compatibility claim.
-- [ ] **Step 5:** Run Bessemer at Level 1, resolve applicable findings and set its gate to fail on errors. Commit the fuzz targets and update the roadmap with M0 evidence.
+- [x] **Step 1:** Write four cargo-fuzz targets. Each feeds arbitrary bytes to `Event::from_xml`, `mesh_decode` or `StreamDecoder::push`+`next` (both versions). Check for panics and unbounded buffering. Exercise arbitrary chunk boundaries and include the regression corpus.
+- [x] **Step 2:** Run each target with `cargo +nightly fuzz run <target> -- -max_total_time=60`. Expected: no crashes. Convert every crash into a regression test in the owning crate, then fix it.
+- [x] **Step 3:** In `testdata/README.md`, write down where each fixture came from, and link to the capture steps on the wiki page [Interop-Testing](Interop-Testing).
+- [x] **Step 4:** Remove the scaffold’s nextest empty-suite allowance. Run `just ci` and record the results along with the bounded fuzz smoke runs, fixture provenance, named product versions and any remaining capture gaps. Link the characterization cases and live results supporting each compatibility claim.
+- [x] **Step 5:** Run Bessemer at Level 1, resolve applicable findings and set its gate to fail on errors. Commit the fuzz targets and update the roadmap with M0 evidence.
