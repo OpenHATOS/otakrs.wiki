@@ -43,7 +43,7 @@ Synthetic keystrokes could not be injected into the Iced window in the headless 
 
 ## M5 contacts and groups (2026-12-12)
 
-`otak-map` parsed `__group` names from three synthetic SA events: two `ALPHA-1` units in `Blue` and `Cyan`, and `BRAVO-2` in `Cyan`. The contacts panel listed the groups, showed UID suffixes for the duplicate callsigns, and selecting `BRAVO-2` opened its chat panel and highlighted its marker. Membership changes follow the live prune. Direct-message unread is attributed to the sender UID: a direct message to the GUI from `UNIT-A` showed `ALPHA-1 (1)` in the contacts list, and selecting that contact cleared only its unread count. TAK Server does not route a direct `GeoChat` to a UID without a connected client. WinTAK group behavior is not verified.
+`otak-map` parsed `__group` names from three synthetic SA events: two `ALPHA-1` units in `Blue` and `Cyan`, and `BRAVO-2` in `Cyan`. The contacts panel listed the groups, showed UID suffixes for the duplicate callsigns, and selecting `BRAVO-2` opened its chat panel and highlighted its marker. Membership changes follow the live prune. Direct-message unread is attributed to the sender UID: a direct message to the GUI from `UNIT-A` showed `ALPHA-1 (1)` in the contacts list, and selecting that contact cleared only its unread count. The panel shows only that peer’s history, its close button hides the panel, and pruning the selected unit resets the conversation to `All`. TAK Server does not route a direct `GeoChat` to a UID without a connected client. WinTAK group behavior is not verified.
 
 ## M1 CLI result against TAK Server 5.9 (2026-12-12)
 
