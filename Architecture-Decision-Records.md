@@ -17,5 +17,6 @@ Each ADR records one decision: its context, the decision and its consequences. A
 | [0011](ADR-0011-Identifiers-and-Registry) | App ID `io.github.openhatos.Otak`; publish to GHCR and GitHub Releases | Accepted |
 | [0012](ADR-0012-TAK-Compatible-Web-Auth-and-Stream) | Web clients use TAK-compatible OAuth and `/takproto/1` | Accepted |
 | [0013](ADR-0013-Iced-Rust-GUIs) | Use Iced for every Rust GUI | Accepted |
+| [0014](ADR-0014-Lossless-Detail-Promotion) | Preserve repeated detail elements in XML | Accepted |
 
 Template: copy any ADR page, take the next number and set *Status* to `Proposed`.

@@ -29,6 +29,7 @@
 
 - [ADR-0012 Web auth & stream](ADR-0012-TAK-Compatible-Web-Auth-and-Stream)
 - [ADR-0013 Iced for Rust GUIs](ADR-0013-Iced-Rust-GUIs)
+- [ADR-0014 Lossless detail promotion](ADR-0014-Lossless-Detail-Promotion)
 
 **RFCs**
 - [Process](RFC-Process)

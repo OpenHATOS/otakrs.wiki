@@ -4,7 +4,7 @@ The M0 workspace, API descriptions and CI checks are in place. The review covere
 
 Start with the capture lab. The XML contract and toolchain spikes can run alongside capture setup. Conversion and negotiation decisions use the captured baseline, with independently generated vectors for cases the peer cannot produce. The first planning checkpoint calls for one synthetic position report in XML and v1, a negotiation transcript through the first application frame, and an explicit list of evidence gaps.
 
-The current protobuf sender rule promotes the first eligible occurrence and leaves later duplicates in XML. The receiver then prefers the XML copy, which can discard the promoted occurrence. The M0 plan proposes retaining all repeated occurrences in XML. Resolve the rule with a capture or RFC before freezing the conversion API. [TAK Protocol v1](https://github.com/OpenHATOS/otakrs/wiki/Standard-TAK-Protocol-v1) · [M0 plan](https://github.com/OpenHATOS/otakrs/wiki/Plan-M0-Core-Protocol)
+[RFC-0002](RFC-0002-Lossless-Detail-Promotion) resolves sender policy: retain every occurrence of a repeated name in XML. Verify field presence and duplicate handling independently under [#5](https://github.com/OpenHATOS/otakrs/issues/5).
 
 The proposed stream decoder accepts pushed bytes and limits individual frames to 8 MiB. Determine a separate retained-buffer bound and how the API accepts coalesced reads across the v0-to-v1 handoff. [Framing](https://github.com/OpenHATOS/otakrs/wiki/Standard-Framing) · [Negotiation](https://github.com/OpenHATOS/otakrs/wiki/Standard-Stream-Negotiation)
 

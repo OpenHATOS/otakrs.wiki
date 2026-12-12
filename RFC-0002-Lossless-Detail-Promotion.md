@@ -1,6 +1,6 @@
 # RFC-0002: Lossless promotion of CoT detail elements
 
-*Status:* Draft · *Author:* OTAKrs · *Date:* 2026-12-12 · [Issue #5](https://github.com/OpenHATOS/otakrs/issues/5)
+*Status:* Accepted · [discussion #173](https://github.com/OpenHATOS/otakrs/discussions/173) · [ADR-0014](ADR-0014-Lossless-Detail-Promotion) · *Author:* OTAKrs · *Date:* 2026-12-12 · [Issue #5](https://github.com/OpenHATOS/otakrs/issues/5)
 
 ## Summary
 

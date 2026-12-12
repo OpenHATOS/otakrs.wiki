@@ -25,7 +25,7 @@
 2. **Frames split across reads**: one byte at a time, or a varint split in the middle. The decoder must buffer and still yield whole messages. Tested in Task 7.
 3. **v0 XML stream quirks**: an XML declaration, a BOM, whitespace or newlines between events, and `</event>` inside a `<remarks>` CDATA. The splitter must yield correct events. Tested in Task 7.
 4. **Sparse ATAK events**: `ce`, `le` or `hae` missing, a timestamp without milliseconds, a `+00:00` offset, an empty `<detail/>`, or no `<detail>`. Parsing must succeed and fill sentinels. Tested in Task 3.
-5. **Detail elements that look typed but are not**: `<contact>` with an extra attribute, `<status battery="abc">`, `<__group>` with children, or repeated `<contact>` elements. Check XML fallback and resolve repeat handling against product evidence in Task 6.
+5. **Detail elements that look typed but are not**: `<contact>` with an extra attribute, `<status battery="abc">`, `<__group>` with children, or repeated `<contact>` elements. Check XML fallback and verify repeated names against RFC-0002 in Task 6.
 
 ---
 
@@ -150,11 +150,11 @@ proptest! { #[test] fn roundtrip_arbitrary(e in arb_event()) { prop_assert_eq!(E
 **Interfaces:**
 - Consumes: `otak_cot::{Event, Detail, Element, CotTime}`.
 - Produces: `pub mod pb` (prost types, re-exported). `pub fn to_tak_message(e: &Event) -> Result<pb::TakMessage, ProtoError>`, `pub fn from_tak_message(m: &pb::TakMessage) -> Result<Event, ProtoError>` (`ProtoError::NoCotEvent` when `cot_event` is `None`), `pub fn encode_event(e: &Event) -> Result<Vec<u8>, ProtoError>` and `pub fn decode_event(bytes: &[u8]) -> Result<Event, ProtoError>`.
-- Rule (from protocol.txt) for typed promotion during `to_tak_message`. The **first** element named `contact`, `__group`, `precisionlocation`, `status`, `takv` or `track` goes to its typed field only if all of these hold:
+- Rule (from protocol.txt) for typed promotion during `to_tak_message`. A **unique** element named `contact`, `__group`, `precisionlocation`, `status`, `takv` or `track` goes to its typed field only if all of these hold:
   - its `inner_xml` is empty,
   - every attribute name is in that message's schema,
   - every numeric attribute parses (`battery` as u32; `speed` and `course` as f64) and re-formats to the identical string.
-  Before implementation, resolve the duplicate policy with a cited capture or the [RFC process](RFC-Process). The proposed sender policy keeps all occurrences of a repeated name in `xmlDetail` in source order. It avoids a mixed typed/XML representation that triggers the receiver’s XML precedence rule. Record the resulting rule in [Standard-TAK-Protocol-v1](Standard-TAK-Protocol-v1) and freeze it with a golden vector. When converting back, typed fields are emitted first (in the field order of [Standard-TAK-Protocol-v1](Standard-TAK-Protocol-v1)), then the `xmlDetail` elements. An empty string field in a typed message means that the attribute is absent.
+  [RFC-0002](RFC-0002-Lossless-Detail-Promotion) requires lossless reconstruction including attribute presence. The accepted sender policy keeps all occurrences of a repeated name in `xmlDetail` in source order. It avoids a mixed typed/XML representation that triggers the receiver’s XML precedence rule. Record the resulting rule in [Standard-TAK-Protocol-v1](Standard-TAK-Protocol-v1) and freeze it with a golden vector. When converting back, typed fields are emitted first (in the field order of [Standard-TAK-Protocol-v1](Standard-TAK-Protocol-v1)), then the `xmlDetail` elements. An empty string field in a typed message means that the attribute is absent.
 - Time conversion is fallible in both directions. Reject negative signed milliseconds on v1 encode. Reject unsigned values beyond the model’s signed range on decode, and reject values outside the supported RFC 3339 output range before constructing a CoT event. Test epoch, pre-epoch XML, normal timestamps and both out-of-range cases. Propagate conversion errors from the v1 mesh, stream and optional codec encoders.
 
 - [ ] **Step 1: Failing tests**
