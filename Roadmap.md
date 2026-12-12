@@ -4,7 +4,7 @@ M0–M9 establish the protocol, clients and services. The Iced map and HTTP arch
 
 | M | Deliverable | Exit criteria | Plan |
 |---|---|---|---|
-| **M0** | Workspace, `otak-cot`, `otak-proto` | `just ci` passes with real tests; [characterization replay](Characterization-Testing), bounded fuzz smoke runs, and Bessemer Level 1 pass | [Plan-M0-Core-Protocol](Plan-M0-Core-Protocol) |
+| **M0** ✅ | Workspace, `otak-cot`, `otak-proto` | `just ci` passes with real tests; [characterization replay](Characterization-Testing), bounded fuzz smoke runs, and Bessemer Level 1 pass | [Plan-M0-Core-Protocol](Plan-M0-Core-Protocol) · complete 2026-12-12 |
 | M1 | `otak-net` + CLI `send` / `listen` / `mesh`; dist + binstall and release ownership | CLI exchanges CoT with GoATAK over TCP and TLS, and with ATAK over mesh. A release installs through binstall. | not written yet |
 | M2 | `otak-pki`, `otak-marti` client, `otak-datapkg`; CLI `enroll` | CLI enrolls with the official TAK Server and streams on 8089 | not written yet |
 | M3 | `otak-server` MVP; container, Compose, deb, rpm + systemd | ATAK enrolls with native credentials, exchanges SA with the CLI, and round-trips a data package. Record iTAK and WinTAK results separately. | not written yet |
@@ -25,6 +25,8 @@ Compare WinTAK-CIV 5.9.0.139 and the Iced GUI against both TAK Server 5.9 RELEAS
 See the [research backlog and spike plan](Research-Backlog-and-Spike-Plan) for open decisions, source links and milestone tracking. Work is tracked on the [OTAKrs project](https://github.com/orgs/OpenHATOS/projects/3): each tracker links its workstreams and exit criteria. Ordering uses GitHub blocked-by links.
 
 ## M0 evidence (2026-12-12)
+
+M0 is signed off with one recorded gap: ATAK-CIV runtime capture.
 
 `otak-cot` parses and re-serializes CoT XML losslessly, including plugin detail, CDATA and sparse fields, and converts to TAK Protocol v1 under [RFC-0002](RFC-0002-Lossless-Detail-Promotion). `otak-proto` generates its own messages, frames mesh and stream v0/v1 with bounded buffering, and runs a sans-IO version negotiation. `just ci` passes 49 Rust tests, the Wasm check and the contracts check; Bessemer Level 1 now gates CI on error findings.
 
