@@ -31,6 +31,21 @@ Keep public fixtures in `testdata/cot/`, `testdata/proto/` and `testdata/marti/`
 | M6 | WebTAK and otak-wasm | Record each client and server combination. Verify login and live CoT. Test QR onboarding and connection packages against otak-server. |
 | M8 | ATAK-CIV and official TAK Server | Record mission sync and federation results separately. |
 
+## M1 CLI result against TAK Server 5.9 (2026-12-12)
+
+`otak send` over 8089 with the synthetic certificate completed the v1 handshake and the server stored the v1 event with typed detail intact.
+
+```sh
+otak send --to 127.0.0.1:8089 --server-name takserver \
+  --ca ca.pem --cert admin.pem --key admin.pem --xml cli_position.xml
+curl -k --cert admin.pem --key admin.pem \
+  https://127.0.0.1:8443/Marti/api/cot/xml/otakrs-cli-1
+```
+
+Readback contained `<contact callsign="OTAK-CLI"/>`, `<__group name="Cyan" role="Team Member"/>`, `<status battery="77"/>` and `<takv .../>`. The synthetic UID and callsign identify the test. GoATAK and ATAK-CIV rows remain open.
+
+An immediate close can discard the frame before the server consumes it; the CLI waits 300 ms when no `--wait` window is requested.
+
 These are planned checks. Official TAK Server 5.9 and ATAK-CIV 5.9.0.4 are available for local testing. Keep the official server lane local until a permitted source for CI and its access controls are established. Record scheduled runs only once that lane is operational.
 
 ## Capturing golden vectors
