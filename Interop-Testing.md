@@ -45,6 +45,10 @@ Synthetic keystrokes could not be injected into the Iced window in the headless 
 
 `otak-map` parsed `__group` names from three synthetic SA events: two `ALPHA-1` units in `Blue` and `Cyan`, and `BRAVO-2` in `Cyan`. The contacts panel listed the groups, showed UID suffixes for the duplicate callsigns, and selecting `BRAVO-2` opened its chat panel and highlighted its marker. Membership changes follow the live prune. Direct-message unread is attributed to the sender UID: a direct message to the GUI from `UNIT-A` showed `ALPHA-1 (1)` in the contacts list, and selecting that contact cleared only its unread count. The panel shows only that peer’s history, its close button hides the panel, and pruning the selected unit resets the conversation to `All`. TAK Server does not route a direct `GeoChat` to a UID without a connected client. WinTAK group behavior is not verified.
 
+## WinTAK-CIV under Wine (2026-12-12)
+
+A disposable Wine 11.22 prefix (`~/.cache/wintak-prefix`, x64) installed .NET Framework 4.8 with `winetricks` and WinTAK-CIV 5.9.0.139 from the local MSI, using the native `mscoree` override. WinTAK starts and draws its shell: title bar, menu, filter control and `TAK Network Status` footer. The map surface stays blank; D3D9 reports a 1x1 swapchain and GDI presentation, and the ArcGIS map never initialises with either DXVK or WineD3D on llvmpipe. This environment is not sufficient for WinTAK interoperability scenarios. A Windows host or VM with the stock MSI is required. No proprietary files are committed; the prefix is disposable and outside the repository.
+
 ## M1 CLI result against TAK Server 5.9 (2026-12-12)
 
 `otak send` over 8089 with the synthetic certificate completed the v1 handshake and the server stored the v1 event with typed detail intact.
