@@ -33,6 +33,7 @@
 ## Timestamps
 - Writers must emit UTC with exactly 3 fractional digits and `Z`. Example: `2026-12-11T17:00:00.123Z`.
 - Readers must accept a missing fraction, 1–9 fractional digits, and a `+00:00` offset.
+- Drop digits after the third without rounding. `1969-12-31T23:59:59.999999999Z` is −1 Unix millisecond. Accept four-digit years in XML. Reject pre-epoch values when encoding unsigned v1 times and reject v1 values beyond `9999-12-31T23:59:59.999Z` when decoding. Never wrap or clamp.
 
 ## Point
 - WGS84 `lat` and `lon`. `hae` in metres. `ce` and `le` in metres.
