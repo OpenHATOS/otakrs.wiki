@@ -1,6 +1,6 @@
 # Plan: M1 Transport and CLI
 
-*Status:* Planning · *Date:* 2026-12-12 · Milestone: [Roadmap](Roadmap)
+*Status:* Transport and CLI implemented; releases and live GUI pending · *Date:* 2026-12-12 · Milestone: [Roadmap](Roadmap)
 
 **Goal:** Add network transport and a `otak` command-line client. It sends and receives CoT over plain TCP, TLS and mutual TLS, and exchanges mesh datagrams. Publish installable CLI artifacts.
 
@@ -24,7 +24,7 @@
 
 ---
 
-### Task 1: `otak-net` connection and certificates
+### Task 1: `otak-net` connection and certificates ✅
 
 **Files:**
 - Create: `crates/otak-net/{Cargo.toml,src/{lib.rs,config.rs,tls.rs,client.rs,server.rs,error.rs}}`
@@ -41,7 +41,7 @@
 
 ---
 
-### Task 2: CLI commands
+### Task 2: CLI commands ✅
 
 **Files:**
 - Create: `apps/otak-cli/{Cargo.toml,src/main.rs}`; add `apps/otak-cli` to the workspace.
@@ -58,7 +58,7 @@
 
 ---
 
-### Task 3: Mesh transport
+### Task 3: Mesh transport ✅ (implemented in `otak mesh`)
 
 **Files:**
 - Create: `crates/otak-net/src/mesh.rs`
@@ -78,6 +78,8 @@
 
 ---
 
-### Task 5: Interop and sign-off
+### Task 5: Interop and sign-off (TAK Server done; GoATAK and ATAK open)
+
+Live GUI verification is blocked by an iced damage-tracking panic ([#174](https://github.com/OpenHATOS/otakrs/issues/174)); the CLI interop below establishes the transport before the overlay returns.
 
 Record CLI ⇄ TAK Server 5.9 and CLI ⇄ GoATAK results with versions, commands and sanitized output on [Interop Testing](Interop-Testing). ATAK mesh remains blocked by the missing Android runtime; record the gap. Sign off only when `just ci`, Bessemer Level 1, the CLI integration tests and the recorded interop runs pass.
