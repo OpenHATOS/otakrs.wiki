@@ -72,6 +72,16 @@ podman exec takserver-hardened java -jar /opt/tak/utils/UserManager.jar usermod 
 
 The first DB start failed with `SCRAM-based authentication, but the password is an empty string` because `CoreConfig.example.xml` has `password=""`. `envpass` fixes both the role password and the example config. Without `:Z` the server's config profile failed with `Error accessing CoreConfig from config service` because the bind-mounted file was unreadable under SELinux.
 
+## Captured contract fixtures (2026-12-12)
+
+Recreated `taklab-db` and `taklab-server` from the existing images with every published port bound to `127.0.0.1`, added the synthetic admin certificate, captured, and stopped them. The 8089 TLS stream produced:
+
+- the greeting on connect (`t-x-takp-v` offering version 1, plus `TakServerVersionInfo`),
+- `t-x-takp-r status="true"` after a version-1 request and `status="false"` after a version-2 request,
+- one relayed position frame in v1 on a second negotiated connection.
+
+Sanitized files are in `testdata/proto/`; `crates/otak-proto/tests/characterization.rs` replays them. ATAK-CIV capture is still blocked by the missing Android runtime (#3).
+
 ## Evidence
 
 **API version (client cert on 8443):**

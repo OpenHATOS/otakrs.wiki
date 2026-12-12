@@ -7,8 +7,8 @@ The Rust rewrite of GNU coreutils provides a precedent. uutils runs the GNU test
 ## M0 baseline
 
 - [ ] Collect a synthetic CoT position report observed as XML and as TAK Protocol v1 from ATAK-CIV 5.9.0.4. Record which product produced each representation if different peers are used.
-- [ ] Record a TAK Server 5.9 negotiation transcript with the version offer, client request, server response and first application frame after the switch.
-- [ ] Add offline replay cases at the public APIs as the smallest codec and negotiation slices land. Use `crates/otak-cot/tests/characterization.rs` and `crates/otak-proto/tests/characterization.rs` with shared files in `testdata/cot/` and `testdata/proto/`. Run them through the existing `just ci` workflow. Remove nextest's empty-suite allowance with the first real tests. [Nextest test selection](https://nexte.st/docs/selecting/) · [Repository justfile](https://github.com/OpenHATOS/otakrs/blob/main/justfile)
+- [x] Record a TAK Server 5.9 negotiation transcript with the version offer, client request, server response and first application frame after the switch. Captured 2026-12-12 from 5.9 RELEASE-24 and replayed by `crates/otak-proto/tests/characterization.rs`; fixtures in `testdata/proto/`.
+- [x] Add offline replay cases at the public APIs as the smallest codec and negotiation slices land. Use `crates/otak-cot/tests/characterization.rs` and `crates/otak-proto/tests/characterization.rs` with shared files in `testdata/cot/` and `testdata/proto/`. Run them through the existing `just ci` workflow. Remove nextest's empty-suite allowance with the first real tests. [Nextest test selection](https://nexte.st/docs/selecting/) · [Repository justfile](https://github.com/OpenHATOS/otakrs/blob/main/justfile)
 - [ ] Extend coverage to sparse XML, timestamp forms, unknown detail with CDATA, repeated typed detail and data arriving across the version switch. Resolve the repeated-detail sender policy with product evidence or an RFC. Land the resulting rule and replay test together. [M0 plan](Plan-M0-Core-Protocol) · [TAK Protocol v1](Standard-TAK-Protocol-v1)
 
 ## Fixtures and assertions
