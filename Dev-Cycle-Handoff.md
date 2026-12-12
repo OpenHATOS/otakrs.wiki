@@ -77,11 +77,12 @@ Identifiers: the app ID is `io.github.openhatos.Otak`, and images go to `ghcr.io
 | [0005](https://github.com/OpenHATOS/otakrs/wiki/ADR-0005-Browser-Session-Transport) | Superseded by 0012 |
 | [0006](https://github.com/OpenHATOS/otakrs/wiki/ADR-0006-Storage-SQLite-Default-Postgres-Optional) | SQLite by default; PostgreSQL behind a feature |
 | [0007](https://github.com/OpenHATOS/otakrs/wiki/ADR-0007-TAK-Default-Ports) | TAK default ports |
-| [0008](https://github.com/OpenHATOS/otakrs/wiki/ADR-0008-GUI-egui-walkers) | GUI uses eframe/egui and walkers |
+| [0008](https://github.com/OpenHATOS/otakrs/wiki/ADR-0008-GUI-egui-walkers) | Superseded by [ADR-0013](ADR-0013-Iced-Rust-GUIs) |
 | [0009](https://github.com/OpenHATOS/otakrs/wiki/ADR-0009-Release-Tooling) | Packaging tool for each format |
 | [0010](https://github.com/OpenHATOS/otakrs/wiki/ADR-0010-Toolchain-and-License) | Toolchain and MIT license |
 | [0011](https://github.com/OpenHATOS/otakrs/wiki/ADR-0011-Identifiers-and-Registry) | Identifiers and registry |
 | [0012](https://github.com/OpenHATOS/otakrs/wiki/ADR-0012-TAK-Compatible-Web-Auth-and-Stream) | Browser uses TAK-compatible `/oauth/token` and `/takproto/1` |
+| [0013](ADR-0013-Iced-Rust-GUIs) | All Rust GUIs use Iced |
 
 **RFCs:** [Process](https://github.com/OpenHATOS/otakrs/wiki/RFC-Process) · [RFC-0001 Web Client API](https://github.com/OpenHATOS/otakrs/wiki/RFC-0001-Web-Client-API)
 
@@ -93,7 +94,7 @@ Identifiers: the app ID is `io.github.openhatos.Otak`, and images go to `ghcr.io
 
 ## 4. Milestones
 
-The [Roadmap](https://github.com/OpenHATOS/otakrs/wiki/Roadmap) is the source of truth for scope and exit criteria. Each milestone has one tracker issue. The tracker's sub-issues are the research tracker, the workstream epics and the next-plan issue. M1 and later combine the sign-off and the next plan in one tracker child (for example [#85](https://github.com/OpenHATOS/otakrs/issues/85)). M0 splits them: sign-off [#60](https://github.com/OpenHATOS/otakrs/issues/60) is a child of epic [#54](https://github.com/OpenHATOS/otakrs/issues/54), and Plan-M1 [#61](https://github.com/OpenHATOS/otakrs/issues/61) is a tracker child. GitHub allows one parent per sub-issue.
+The [Roadmap](https://github.com/OpenHATOS/otakrs/wiki/Roadmap) is the source of truth for scope and exit criteria. Each milestone has one tracker issue. The tracker's sub-issues are the research tracker, the workstream epics and the next-plan issue. M1–M8 combine the sign-off and the next plan in one tracker child (for example [#85](https://github.com/OpenHATOS/otakrs/issues/85)). M0 splits them: sign-off [#60](https://github.com/OpenHATOS/otakrs/issues/60) is a child of epic [#54](https://github.com/OpenHATOS/otakrs/issues/54), and Plan-M1 [#61](https://github.com/OpenHATOS/otakrs/issues/61) is a tracker child. GitHub allows one parent per sub-issue.
 
 | M | Deliverable | Exit criteria | Milestone | Tracker | Research | Sign-off / next plan |
 |---|---|---|---|---|---|---|
@@ -102,18 +103,21 @@ The [Roadmap](https://github.com/OpenHATOS/otakrs/wiki/Roadmap) is the source of
 | M2 | `otak-pki`, `otak-marti` client, `otak-datapkg`, CLI `enroll` | CLI enrolls with the official TAK Server and streams on 8089 | [3](https://github.com/OpenHATOS/otakrs/milestone/3) | [#86](https://github.com/OpenHATOS/otakrs/issues/86) | [#23](https://github.com/OpenHATOS/otakrs/issues/23) | [#91](https://github.com/OpenHATOS/otakrs/issues/91) |
 | M3 | `otak-server` MVP; container, Compose, deb, rpm + systemd | ATAK enrolls natively, exchanges SA with the CLI and round-trips a data package; iTAK and WinTAK recorded separately | [4](https://github.com/OpenHATOS/otakrs/milestone/4) | [#92](https://github.com/OpenHATOS/otakrs/issues/92) | [#24](https://github.com/OpenHATOS/otakrs/issues/24) | [#99](https://github.com/OpenHATOS/otakrs/issues/99) |
 | M4 | `otak-client` state engine, `otak-tui` | TUI shows live contacts from TAK Server and otak-server | [5](https://github.com/OpenHATOS/otakrs/milestone/5) | [#100](https://github.com/OpenHATOS/otakrs/issues/100) | [#25](https://github.com/OpenHATOS/otakrs/issues/25) | [#104](https://github.com/OpenHATOS/otakrs/issues/104) |
-| M5 | `otak-gui`, Flatpak, AppImage | GUI map shows ATAK units; Flatpak builds offline | [6](https://github.com/OpenHATOS/otakrs/milestone/6) | [#105](https://github.com/OpenHATOS/otakrs/issues/105) | [#26](https://github.com/OpenHATOS/otakrs/issues/26) | [#109](https://github.com/OpenHATOS/otakrs/issues/109) |
+| M5 | Iced `otak-map` (planned `otak-gui`), Flatpak, AppImage | GUI map shows ATAK units; Flatpak builds offline | [6](https://github.com/OpenHATOS/otakrs/milestone/6) | [#105](https://github.com/OpenHATOS/otakrs/issues/105) | [#26](https://github.com/OpenHATOS/otakrs/issues/26) | [#109](https://github.com/OpenHATOS/otakrs/issues/109) |
 | M6 | Server web API, `otak-wasm` | Embed page logs in and shows live CoT; QR and connection-package flows pass | [7](https://github.com/OpenHATOS/otakrs/milestone/7) | [#110](https://github.com/OpenHATOS/otakrs/issues/110) | [#27](https://github.com/OpenHATOS/otakrs/issues/27) | [#115](https://github.com/OpenHATOS/otakrs/issues/115) |
 | M7 | Helm, multi-arch images, signed apt/dnf, release automation | Each format publishes with smoke tests, checksums, SBOMs and provenance | [8](https://github.com/OpenHATOS/otakrs/milestone/8) | [#116](https://github.com/OpenHATOS/otakrs/issues/116) | [#28](https://github.com/OpenHATOS/otakrs/issues/28) | [#120](https://github.com/OpenHATOS/otakrs/issues/120) |
 | M8 | Mission API, LDAP, OIDC, PostgreSQL | ATAK mission sync works; identity and PostgreSQL acceptance matrix passes | [9](https://github.com/OpenHATOS/otakrs/milestone/9) | [#121](https://github.com/OpenHATOS/otakrs/issues/121) | [#29](https://github.com/OpenHATOS/otakrs/issues/29) | [#125](https://github.com/OpenHATOS/otakrs/issues/125) |
 | M9 | Federation v1, then v2 (gRPC) | Federates with the official TAK Server over v1 and v2 | [10](https://github.com/OpenHATOS/otakrs/milestone/10) | [#126](https://github.com/OpenHATOS/otakrs/issues/126) | spike [#20](https://github.com/OpenHATOS/otakrs/issues/20) | — |
+| M10 | WinTAK desktop parity | Verify core Iced workflows on Windows and Linux, including offline maps, accessibility and native exchange with WinTAK. | [12](https://github.com/OpenHATOS/otakrs/milestone/12) | [#129](https://github.com/OpenHATOS/otakrs/issues/129) | [#132](https://github.com/OpenHATOS/otakrs/issues/132) | [#170](https://github.com/OpenHATOS/otakrs/issues/170) |
+| M11 | TAK Server parity | Compare routing, permissions, administration, profiles, missions, history, WebTAK, federation and recovery with TAK Server 5.9. | [13](https://github.com/OpenHATOS/otakrs/milestone/13) | [#130](https://github.com/OpenHATOS/otakrs/issues/130) | [Evidence](Research-Backlog-and-Spike-Plan) | [#171](https://github.com/OpenHATOS/otakrs/issues/171) |
+| M12 | Optional extensions and parity verification | Publish the four client/server pairings and separate results for all 18 optional WinTAK packages. Keep failures and untested cases open. | [14](https://github.com/OpenHATOS/otakrs/milestone/14) | [#131](https://github.com/OpenHATOS/otakrs/issues/131) | [Evidence](Research-Backlog-and-Spike-Plan) | [#172](https://github.com/OpenHATOS/otakrs/issues/172) |
 | — | Project workflow (repo hygiene) | — | [11](https://github.com/OpenHATOS/otakrs/milestone/11) | [#30](https://github.com/OpenHATOS/otakrs/issues/30) | — | — |
 
 **Level of detail:** M0 and M1 have one issue per task. M2–M9 have a research tracker, research spikes, workstream epics whose bodies list draft tasks as checklists, and a sign-off issue. Do not create per-task issues for M2–M9 before their plan is written. The Roadmap rule is that a milestone plan is written only after the previous milestone merges. The next plan depends on the next milestone's research tracker, so run next-milestone research during the current milestone.
 
 ## 5. Current state and the M0 critical path
 
-M0 is in progress. Only the scaffold exists. Completed research: [#3](https://github.com/OpenHATOS/otakrs/issues/3) capture lab, [#7](https://github.com/OpenHATOS/otakrs/issues/7) toolchain, [#11](https://github.com/OpenHATOS/otakrs/issues/11) certificate enrollment, and the [#15](https://github.com/OpenHATOS/otakrs/issues/15) symbol evidence pass. The remaining spikes create the evidence that the M0 tasks depend on.
+M0 is in progress. Treat the Iced map and HTTP archive as prototype work, not M0 sign-off. Completed research: [#3](https://github.com/OpenHATOS/otakrs/issues/3) capture lab, [#7](https://github.com/OpenHATOS/otakrs/issues/7) toolchain, [#11](https://github.com/OpenHATOS/otakrs/issues/11) certificate enrollment, and the [#15](https://github.com/OpenHATOS/otakrs/issues/15) symbol evidence pass. The remaining spikes create the evidence that the M0 tasks depend on.
 
 **Agent-actionable now**
 
@@ -278,7 +282,7 @@ The sign-off issue is the last one. M1 and later combine it with the next plan; 
    - recorded capture gaps
 2. Confirm the next milestone's research tracker is closed. The next plan depends on it.
 3. Update the Roadmap row with links to the evidence.
-4. Write `Plan-Mn+1-<Name>` on the wiki in the format of [Plan M0](https://github.com/OpenHATOS/otakrs/wiki/Plan-M0-Core-Protocol): goal, architecture, global constraints, review focus, and numbered tasks with interfaces and failing tests. Add it to the Roadmap Plan column and `_Sidebar`.
+4. For M10–M12, use the linked parity sign-offs rather than assuming a linear successor. For milestones with a next-plan issue, write `Plan-Mn+1-<Name>` on the wiki in the format of [Plan M0](https://github.com/OpenHATOS/otakrs/wiki/Plan-M0-Core-Protocol): goal, architecture, global constraints, review focus, and numbered tasks with interfaces and failing tests. Add it to the Roadmap Plan column and `_Sidebar`.
 5. Turn the next milestone's epic checklist lines into sub-issues. Use the body template, labels, milestone, type and blocked-by links. Add them to the project with Status, Priority, Size and Workstream. Edit or close any epic that the plan changed.
 6. Close the sign-off issue, the epics, the research tracker, the milestone tracker and the milestone.
 7. Refresh this page: the header repo state, section 4 IDs and section 5 readiness and dependency table.

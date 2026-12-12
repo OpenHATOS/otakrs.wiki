@@ -334,3 +334,13 @@ Produce separate scenario records and identify what remains unknown about trust 
 [Roadmap](https://github.com/OpenHATOS/otakrs/wiki/Roadmap) · [Interop Testing](https://github.com/OpenHATOS/otakrs/wiki/Interop-Testing) · [Research TAK gov Artifacts](https://github.com/OpenHATOS/otakrs/wiki/Research-TAK-gov-Artifacts)
 
 [Spike #20](https://github.com/OpenHATOS/otakrs/issues/20)
+
+## M10–M12 parity evidence
+
+Compare WinTAK-CIV 5.9.0.139 and the Iced GUI against both TAK Server 5.9 RELEASE-24 and otak-server. Start with the clean WinTAK profile in [#132](https://github.com/OpenHATOS/otakrs/issues/132). M10 and M11 can proceed independently as prerequisites land. M12 sign-off depends on both. Report core workflows separately from optional plugins; equivalent behavior does not imply binary compatibility.
+
+- **M10 · [#129](https://github.com/OpenHATOS/otakrs/issues/129):** Verify core Iced workflows on Windows and Linux, including offline maps, accessibility and native exchange with WinTAK. Record results in [#170](https://github.com/OpenHATOS/otakrs/issues/170).
+- **M11 · [#130](https://github.com/OpenHATOS/otakrs/issues/130):** Compare routing, permissions, administration, profiles, missions, history, WebTAK, federation and recovery with TAK Server 5.9. Record results in [#171](https://github.com/OpenHATOS/otakrs/issues/171).
+- **M12 · [#131](https://github.com/OpenHATOS/otakrs/issues/131):** Publish the four client/server pairings and separate results for all 18 optional WinTAK packages. Keep failures and untested cases open. Record results in [#172](https://github.com/OpenHATOS/otakrs/issues/172).
+
+Keep licensed downloads local in `tak-gov/`. Publish only sanitized, redistributable evidence. See [Interop Testing](Interop-Testing) and [ADR-0013](ADR-0013-Iced-Rust-GUIs).

@@ -1,6 +1,6 @@
 # otakrs
 
-otakrs is an open-source, MIT-licensed project building a **Team Awareness Kit (TAK)** implementation in Rust. The M0 workspace contains two crate scaffolds and API contracts. The protocol libraries, CLI, TUI, GUI, embeddable Wasm client and server are planned.
+otakrs is an open-source, MIT-licensed project building a **Team Awareness Kit (TAK)** implementation in Rust. The Iced map and HTTP server prototype shares pins, lines and polygons. Native TAK interoperability is a separate goal. All Rust GUIs use Iced ([ADR-0013](ADR-0013-Iced-Rust-GUIs)).
 
 Compatibility targets:
 - otakrs clients work with the **official Java TAK Server**.
@@ -15,7 +15,7 @@ Compatibility targets:
 | [ADRs](Architecture-Decision-Records) | Decisions we have made, with context and consequences |
 | [Web Services](Web-Services) | OpenAPI and AsyncAPI specs for the server's REST, auth and streaming interfaces |
 | [RFCs](RFC-Process) | Proposed and accepted designs |
-| [Roadmap](Roadmap) | Milestones M0–M8 and their implementation plans |
+| [Roadmap](Roadmap) | Milestones M0–M12, including desktop, server and optional extension parity |
 | [Guides](Development-Guide) | Development, packaging and interop testing |
 
 ## Identifiers

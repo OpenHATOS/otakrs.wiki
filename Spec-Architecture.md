@@ -30,7 +30,7 @@ otakrs/
 ├─ apps/
 │  ├─ otak/           # CLI (clap)
 │  ├─ otak-tui/       # ratatui
-│  ├─ otak-gui/       # eframe/egui + walkers
+│  ├─ otak-map/       # Iced desktop GUI (planned name: otak-gui)
 │  ├─ otak-server/    # server binary
 │  └─ otak-wasm/      # wasm-bindgen JS API + optional <otak-map>
 ├─ api/               # OpenAPI 3.1 + AsyncAPI 3.1 specs (see Web-Services)
@@ -46,12 +46,12 @@ otakrs/
 |---|---|---|
 | CLI `otak` | TAK Server, otak-server, mesh | `send`, `listen`, `mesh`, `enroll`, `datapkg build/inspect`, `probe` (ports, version, negotiation) |
 | TUI `otak-tui` | same | Contact list, CoT log, chat, marker table, connection manager |
-| GUI `otak-gui` | same | Map with 2525 symbols, self-SA from gpsd or manual position, markers, chat, data packages |
+| Iced GUI `otak-map` | same | Map with 2525 symbols, self-SA from gpsd or manual position, markers, chat, data packages |
 | Server | ATAK, iTAK, WinTAK, otakrs clients, browser | Stream router with group filtering, negotiation, enrollment CA, Marti subset, connection packages and QR, web API |
 | WASM | otak-server, and the official TAK Server for core features | Login (`/oauth/token`), live CoT over `/takproto/1`, and on otak-server also enrollment tokens, QR codes and connection packages. Optional map element. ([ADR-0012](ADR-0012-TAK-Compatible-Web-Auth-and-Stream), [Web-Services](Web-Services)) |
 
 ## 4. Decisions
-See [Architecture Decision Records](Architecture-Decision-Records): ADR-0001 through ADR-0012.
+See [Architecture Decision Records](Architecture-Decision-Records): ADR-0001 through ADR-0013. [ADR-0013](ADR-0013-Iced-Rust-GUIs) requires Iced for all Rust GUIs. Keep the shared engine and Wasm API GUI-independent.
 
 ## 5. Interop strategy
 See [Interop-Testing](Interop-Testing). In short:

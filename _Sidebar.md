@@ -28,6 +28,7 @@
 - [Index](Architecture-Decision-Records)
 
 - [ADR-0012 Web auth & stream](ADR-0012-TAK-Compatible-Web-Auth-and-Stream)
+- [ADR-0013 Iced for Rust GUIs](ADR-0013-Iced-Rust-GUIs)
 
 **RFCs**
 - [Process](RFC-Process)

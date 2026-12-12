@@ -1,6 +1,6 @@
 # Roadmap
 
-Each milestone gets its own implementation plan. M0 scaffolding is in place. Protocol implementation and all later deliverables are planned. A plan is written only after the milestone before it is merged, so each plan builds on code that already works.
+M0–M9 establish the protocol, clients and services. The Iced map and HTTP archive prototype are a starting point, not proof of native TAK compatibility. All Rust GUIs use Iced ([ADR-0013](ADR-0013-Iced-Rust-GUIs)).
 
 | M | Deliverable | Exit criteria | Plan |
 |---|---|---|---|
@@ -9,13 +9,20 @@ Each milestone gets its own implementation plan. M0 scaffolding is in place. Pro
 | M2 | `otak-pki`, `otak-marti` client, `otak-datapkg`; CLI `enroll` | CLI enrolls with the official TAK Server and streams on 8089 | not written yet |
 | M3 | `otak-server` MVP; container, Compose, deb, rpm + systemd | ATAK enrolls with native credentials, exchanges SA with the CLI, and round-trips a data package. Record iTAK and WinTAK results separately. | not written yet |
 | M4 | `otak-client` state engine + `otak-tui`; TUI packaging | TUI shows live contacts from TAK Server and otak-server | not written yet |
-| M5 | `otak-gui`; Flatpak `io.github.openhatos.Otak`, AppImage | GUI map shows ATAK units; Flatpak builds offline | not written yet |
+| M5 | Iced desktop (`apps/otak-map`, planned `otak-gui`); Flatpak `io.github.openhatos.Otak`, AppImage | GUI map shows ATAK units; Flatpak builds offline | not written yet |
 | M6 | Server web API + `otak-wasm` (npm + embed example) | The embed page logs in and shows live CoT. The otakrs QR and connection-package flows pass. ([RFC-0001](RFC-0001-Web-Client-API)) | not written yet |
 | M7 | Helm (OCI at GHCR), multi-arch images, signed apt and dnf repos, release automation | The release workflow publishes each supported format with smoke-test evidence, checksums, SBOMs and provenance | not written yet |
 | M8 | Mission API and sync, LDAP groups, OIDC browser login and groups, PostgreSQL | ATAK mission sync works; LDAP and OIDC group mappings and PostgreSQL parity pass their acceptance matrix | not written yet |
 | M9 | Federation v1, then v2 (gRPC) | Federates with the official TAK Server over v1 and v2 | not written yet |
+| [M10](https://github.com/OpenHATOS/otakrs/milestone/12) | WinTAK desktop parity · [#129](https://github.com/OpenHATOS/otakrs/issues/129) | Verify core Iced workflows on Windows and Linux, including offline maps, accessibility and native exchange with WinTAK. | Sign-off [#170](https://github.com/OpenHATOS/otakrs/issues/170) |
+| [M11](https://github.com/OpenHATOS/otakrs/milestone/13) | TAK Server parity · [#130](https://github.com/OpenHATOS/otakrs/issues/130) | Compare routing, permissions, administration, profiles, missions, history, WebTAK, federation and recovery with TAK Server 5.9. | Sign-off [#171](https://github.com/OpenHATOS/otakrs/issues/171) |
+| [M12](https://github.com/OpenHATOS/otakrs/milestone/14) | Optional extensions and parity verification · [#131](https://github.com/OpenHATOS/otakrs/issues/131) | Publish the four client/server pairings and separate results for all 18 optional WinTAK packages. Keep failures and untested cases open. | Sign-off [#172](https://github.com/OpenHATOS/otakrs/issues/172) |
 
-See the [research backlog and spike plan](Research-Backlog-and-Spike-Plan) for open decisions, source links and milestone tracking. Work is tracked on the [OTAKrs project](https://github.com/orgs/OpenHATOS/projects/3): each milestone has a tracker issue with research, workstream epics and a sign-off issue that writes the next plan. Ordering uses GitHub blocked-by links.
+## Parity evidence
+
+Compare WinTAK-CIV 5.9.0.139 and the Iced GUI against both TAK Server 5.9 RELEASE-24 and otak-server. Start with the clean WinTAK profile in [#132](https://github.com/OpenHATOS/otakrs/issues/132). M10 and M11 can proceed independently as prerequisites land. M12 sign-off depends on both. Report core workflows separately from optional plugins; equivalent behavior does not imply binary compatibility.
+
+See the [research backlog and spike plan](Research-Backlog-and-Spike-Plan) for open decisions, source links and milestone tracking. Work is tracked on the [OTAKrs project](https://github.com/orgs/OpenHATOS/projects/3): each tracker links its workstreams and exit criteria. Ordering uses GitHub blocked-by links.
 
 ## Packaging matrix (target state)
 | | binstall | deb | rpm | Flatpak | AppImage | OCI | Helm | Compose | npm |

@@ -1,6 +1,6 @@
 # ADR-0008: The GUI uses eframe/egui with the walkers map
 
-*Status:* Accepted · *Date:* 2026-12-11
+*Status:* Superseded by [ADR-0013](ADR-0013-Iced-Rust-GUIs) · *Date:* 2026-12-11
 
 ## Context
 We need a native Linux GUI that is easy to Flatpak and can also run in a browser canvas.

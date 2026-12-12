@@ -29,7 +29,7 @@ Generated with `milsymbol` 3.0.6 at `size: 64`, no text fields. Every SIDC was v
 | Hostile air unit | `SHAPMF----*****` | 75.5 × 88.3 | 613 |
 | 2525E friendly infantry | `130310001412110000000000000000` | 101.1 × 86.7 | 749 |
 
-Text fields change the result: `uniqueDesignation` adds `font-family="Arial"` and a wider box (for example 235.1 × 106.2 for `SFGPUCI----K---`). Keep labels out of the vendored SVGs and draw them in `egui` so the Flatpak does not depend on a system font.
+Text fields change the result: `uniqueDesignation` adds `font-family="Arial"` and a wider box (for example 235.1 × 106.2 for `SFGPUCI----K---`). Keep labels out of the vendored SVGs and draw them in Iced so the Flatpak does not depend on a system font.
 
 ## Offline render check
 
@@ -49,7 +49,7 @@ bfb69c526be0a51557f252415dcb87112686af1169277464a4193067b089c9e1  hostile-air.sv
 ## Recommendation
 
 1. Use `milsymbol` 3.0.6 as the generation source. Pin the version, commit the MIT license and the provenance above, and vendor the generated SVG set with its hashes.
-2. Generate glyphs without text fields. Render labels, quantity and direction marks in `egui`.
+2. Generate glyphs without text fields. Render labels, quantity and direction marks in Iced.
 3. Convert CoT `type` values to SIDC with our own table. Use ATAK's `ms2525cd-mapping.csv` only as a reference for C→D conversion; do not commit the file.
 4. Render with `resvg` (ADR-0008) and fall back to the unknown-affiliation symbol for an invalid SIDC or an unmapped CoT type.
 5. Keep the generator deterministic: regeneration with the same version and options must reproduce the committed hashes.
